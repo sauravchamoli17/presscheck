@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Loudest Quiet</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#160806}
+.sheet{position:relative;width:1080px;height:1350px;color:#F4EADB;font-family:'Hanken Grotesk',sans-serif}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1350px}
+h1,.t{position:absolute;left:72px}
+h1{top:72px;font-family:'Bodoni Moda',serif;font-optical-sizing:none;font-variation-settings:'opsz' 36;font-weight:500;line-height:.86;letter-spacing:-.025em;text-shadow:0 3px 18px rgba(20,4,0,.45)}
+h1 span{display:block;white-space:nowrap}
+.a{font-size:120px}.b{font-size:212px;margin-left:-6px}.c{font-size:246px;margin-left:-10px}
+.sub{top:640px;font-family:'Bodoni Moda',serif;font-style:italic;font-variation-settings:'opsz' 14;font-size:42px;line-height:1.25;width:440px}
+.info{top:1022px}
+.when{font-size:48px;font-weight:700;letter-spacing:-.01em;line-height:1.1;font-variant-numeric:tabular-nums}
+.where{font-size:36px;font-weight:500;margin-top:14px}
+.tix{font-size:28px;margin-top:26px;color:#F4EADB}
+</style></head><body>
+<main class="sheet">
+<canvas id="wood" width="1080" height="1350" role="img" aria-label="Close view of a double bass: an f-hole, the edge of the body and four strings, with a chapel window reflected in the varnish"></canvas>
+<h1><span class="a">The</span><span class="b">Loudest</span><span class="c">Quiet</span></h1>
+<p class="t sub">An evening of music<br>for double bass</p>
+<canvas id="str" width="1080" height="1350" aria-hidden="true"></canvas>
+<div class="t info"><p class="when">Friday 27 November<br>20:00</p><p class="where">St Anne’s Chapel, Lund</p><p class="tix">Tickets at the door</p></div>
+</main>
+<script>
+const W=1080,H=1350;
+const cv=document.getElementById('wood'),g=cv.getContext('2d');
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const perm=new Float32Array(4096);for(let i=0;i<4096;i++)perm[i]=rnd();
+const sm=t=>t*t*(3-2*t),cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,ss=(a,b,x)=>sm(cl((x-a)/(b-a)));
+function noise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=sm(x-xi),yf=sm(y-yi);const h=(a,b)=>perm[((a*131)^(b*977))&4095];
+ const a=h(xi,yi),b=h(xi+1,yi),c=h(xi,yi+1),d=h(xi+1,yi+1);return a+(b-a)*xf+(c-a)*yf+(a-b-c+d)*xf*yf}
+/* body edge (right side): upper bout, C-bout waist, lower bout */
+function edgeX(y){const pts=[[-100,1010],[60,1046],[230,1062],[340,1040],[400,1002],[450,1036],[520,985],[640,952],[780,962],[880,1000],[935,1052],[985,1018],[1060,1058],[1200,1092],[1450,1080]];
+ let i=0;while(i<pts.length-2&&y>pts[i+1][0])i++;const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+ const t=cl((y-p1[0])/(p2[0]-p1[0])),corner=(i==3||i==4||i==9||i==10);
+ if(corner)return p1[1]+(p2[1]-p1[1])*t;
+ const m1=(p2[1]-p0[1])/2,m2=(p3[1]-p1[1])/2,t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*p1[1]+(t3-2*t2+t)*m1+(-2*t3+3*t2)*p2[1]+(t3-t2)*m2}
+const ramp=[[0,[20,5,4]],[.25,[58,13,7]],[.45,[104,27,10]],[.65,[152,52,14]],[.82,[194,90,24]],[1,[232,146,52]]];
+function col(v){v=cl(v);let i=0;while(i<ramp.length-2&&v>ramp[i+1][0])i++;const[a,A]=ramp[i],[b,B]=ramp[i+1],t=(v-a)/(b-a);return[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t]}
+/* grain line positions */
+const lines=[];for(let x=-60;x<1140;){x+=9+rnd()*15+ (x>600?3:0);lines.push([x,.35+rnd()*.65])}
+function grain(x){let lo=0,hi=lines.length-1;while(hi-lo>1){const m=(lo+hi)>>1;lines[m][0]>x?hi=m:lo=m}
+ const a=x-lines[lo][0],b=lines[hi][0]-x;return Math.max(Math.exp(-a*a/3)*lines[lo][1],Math.exp(-b*b/11)*lines[hi][1]*.85)}
+const img=g.createImageData(W,H),D=img.data;
+for(let y=0;y<H;y++){const ex=edgeX(y);for(let x=0;x<W;x++){
+ const k=(y*W+x)*4;const wx=x+ (noise(x*.004,y*.0022)-.5)*26+(noise(x*.03,y*.006)-.5)*3+(y-675)*(x-300)*.000030;
+ const d=ex-x;
+ let light=.40+.40*Math.exp(-(((x-800)/380)**2+((y-640)/520)**2))+.16*Math.exp(-(((x-330)/420)**2+((y-800)/380)**2));
+ light-=.20*ss(430,0,y)+.16*ss(900,1350,y)+.12*ss(320,0,x);
+ light+=(noise(x*.012,y*.004)-.5)*.11+(noise(x*.09,y*.012)-.5)*.07;
+ /* flecks across the grain */
+ const fl=noise(x*.06+noise(x*.01,y*.05)*3,y*.19);light+=(fl-.5)*.055;
+ light-=grain(wx)*.13*(.6+noise(x*.01,y*.004));
+ /* arching toward the edge */
+ light*=.45+.55*ss(0,190,d);
+ light+=.20*Math.exp(-(((d-34)/15)**2))-.16*Math.exp(-(((d-66)/20)**2));
+ let c=col(light);
+ /* a pair of chapel lancets reflected in the varnish */
+ const bx=x-(y-890)*(y-890)*.0004-(noise(x*.03,y*.012)-.5)*7-grain(wx)*4, v=y-800;
+ let wm=0;
+ if(v>-90&&v<240&&bx>150&&bx<520) for(const c0 of[272,388]){const u=(bx-c0)/48;
+   let half=v<0?Math.sqrt(cl(1-(v*v)/(84*84)))*.6+cl(1+v/84)*.4:1;
+   let m=ss(half+.11,half-.11,Math.abs(u))*ss(-90,-76,v)*ss(232,150,v);
+   const bar=1-.8*Math.max(Math.exp(-(((v-6)/5)**2)),Math.exp(-(((v-84)/5)**2)),Math.exp(-(((v-160)/5)**2)),Math.exp(-((u/.075)**2)));
+   wm=Math.max(wm,m*bar)}
+ if(wm>0){const a=wm*(.2+.1*noise(x*.05,y*.02))*(1-.4*ss(800,1010,y));c=[c[0]+(255-c[0])*a,c[1]+(226-c[1])*a,c[2]+(208-c[2])*a]}
+ if(d<=0){ /* outside the body: chapel dark */
+   const s=Math.exp(d/46);c=[13+10*(1-s)*ss(0,H,H-y)-8*s,8+5*(1-s)-5*s,10+6*(1-s)-6*s]}
+ else if(d<5){const t=1-d/5;c=[c[0]+(255-c[0])*.55*t,c[1]+(180-c[1])*.55*t,c[2]+(100-c[2])*.55*t]}
+ else{ /* purfling */
+   for(const off of[19,28]){const q=Math.abs(d-off);if(q<3){const a=ss(3,1.2,q)*.82;c=[c[0]*(1-a)+10*a,c[1]*(1-a)+3*a,c[2]*(1-a)+2*a]}}
+   const q=Math.abs(d-23.5);if(q<2){c=[c[0]*1.22+10,c[1]*1.22+6,c[2]*1.15]}}
+ if(d>-1&&d<1.5){const t=cl((d+1)/2.5),o=[14,9,11],e=[176,104,52];const m=t<.5?o.map((v,i)=>v+(e[i]-v)*t*2):e.map((v,i)=>v+(c[i]-v)*(t-.5)*2);c=m}
+ const n=(rnd()-.5)*13;D[k]=c[0]+n;D[k+1]=c[1]+n;D[k+2]=c[2]+n;D[k+3]=255;
+}}
+g.putImageData(img,0,0);
+
+/* f-hole */
+function bez(p,t){const m=1-t;return[0,1].map(i=>m*m*m*p[0][i]+3*m*m*t*p[1][i]+3*m*t*t*p[2][i]+t*t*t*p[3][i])}
+/* segments: upper eye -> hook -> stem -> hook -> lower eye */
+const segs=[[[690,452],[690,370],[765,338],[796,398]],[[796,398],[840,484],[765,640],[786,790]],[[786,790],[802,905],[842,985],[848,1045]],[[848,1045],[856,1150],[945,1158],[946,1068]]];
+const pts=[];segs.forEach((s,j)=>{for(let i=0;i<=80;i++)pts.push(bez(s,i/80))});
+let L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+const tot=L[L.length-1];
+function wid(s){const t=s/tot;const k=[[0,11],[.1,8],[.24,13],[.5,31],[.74,17],[.9,11],[1,14]];let i=0;while(t>k[i+1][0]&&i<k.length-2)i++;const q=sm(cl((t-k[i][0])/(k[i+1][0]-k[i][0])));return k[i][1]+(k[i+1][1]-k[i][1])*q}
+const left=[],right=[];for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-2)],b=pts[Math.min(pts.length-1,i+2)];let nx=-(b[1]-a[1]),ny=b[0]-a[0];const n=Math.hypot(nx,ny)||1;nx/=n;ny/=n;const w=wid(L[i]);
+ left.push([pts[i][0]+nx*w,pts[i][1]+ny*w]);right.push([pts[i][0]-nx*w,pts[i][1]-ny*w])}
+function fpath(c){c.beginPath();
+ c.moveTo(...left[0]);left.forEach(p=>c.lineTo(...p));right.slice().reverse().forEach(p=>c.lineTo(...p));c.closePath();
+ c.moveTo(722,458);c.arc(693,458,29,0,7);
+ c.moveTo(981,1062);c.arc(938,1062,43,0,7);
+ /* notches */
+ const nk=(x,y,dir)=>{c.moveTo(x,y-13);c.lineTo(x+dir*24,y);c.lineTo(x,y+13);c.closePath()};
+ nk(807,688,1);nk(764,700,-1);
+}
+const m=document.createElement('canvas');m.width=W;m.height=H;const mg=m.getContext('2d');
+mg.translate(6,118);fpath(mg);
+/* every sub-shape filled on its own so windings cannot cancel */
+const solid=document.createElement('canvas');solid.width=W;solid.height=H;const s=solid.getContext('2d');
+function shapes(c){const fill=()=>c.fill();
+ c.beginPath();left.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));right.slice().reverse().forEach(p=>c.lineTo(...p));fill();
+ for(let i=0;i<pts.length;i+=2){c.beginPath();c.arc(pts[i][0],pts[i][1],wid(L[i])*.97,0,7);fill()}
+ c.beginPath();c.arc(693,458,29,0,7);fill();c.beginPath();c.arc(938,1062,43,0,7);fill();
+ c.beginPath();c.moveTo(806,672);c.lineTo(836,688);c.lineTo(806,702);c.fill();
+ c.beginPath();c.moveTo(766,686);c.lineTo(740,701);c.lineTo(768,714);c.fill()}
+s.fillStyle='#000';s.translate(4,118);shapes(s);
+function tint(src,color){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(src,0,0);x.globalCompositeOperation='source-in';x.fillStyle=color;x.fillRect(0,0,W,H);return c}
+/* soft shade round the cut, lit lip, wall of the plate, then the dark */
+g.save();g.shadowColor='rgba(20,3,0,.75)';g.shadowBlur=26;g.shadowOffsetX=-4;g.shadowOffsetY=6;g.drawImage(solid,0,0);g.restore();
+g.drawImage(tint(solid,'rgba(255,183,104,.85)'),2.5,-2.5);
+g.drawImage(tint(solid,'rgba(30,6,2,.9)'),-2.5,2.5);
+const hole=document.createElement('canvas');hole.width=W;hole.height=H;const h=hole.getContext('2d');
+h.drawImage(tint(solid,'#B9793F'),0,0);
+h.globalCompositeOperation='source-atop';for(let y=420;y<1280;y+=4){h.fillStyle=`rgba(70,25,5,${rnd()*.45})`;h.fillRect(600,y,450,1+rnd()*2)}
+const deep=tint(solid,'#0B0304');h.drawImage(deep,-9,11);
+g.drawImage(hole,0,0);
+
+/* strings */
+const S=document.getElementById('str').getContext('2d');
+function line(x0,x1,w,off,color,blur){S.save();S.lineCap='butt';S.strokeStyle=color;S.lineWidth=w;if(blur)S.filter=`blur(${blur}px)`;S.beginPath();S.moveTo(x0+off,-20);S.lineTo(x1+off,H+20);S.stroke();S.restore()}
+const strings=[[548,532,3.6],[592,585,4.6],[636,638,6]];
+for(const[a,b,w]of strings){
+ line(a,b,w*1.6,w*3.4,'rgba(18,3,0,.5)',4);
+ line(a,b,w,0,'#8d7560');line(a,b,w*.62,-w*.12,'#d9c6a6');line(a,b,Math.max(1,w*.24),-w*.24,'#fff4df');
+ S.save();S.strokeStyle='rgba(60,35,20,.4)';S.lineWidth=1;for(let y=0;y<H;y+=3){const x=a+(b-a)*y/H;S.beginPath();S.moveTo(x-w/2,y);S.lineTo(x+w/2,y+1.6);S.stroke()}S.restore();
+}
+/* the lowest string, still moving: a standing wave */
+const cx=y=>682+12*y/H, amp=y=>27*Math.sin(Math.PI*(y+60)/(H+120));
+S.save();
+function wave(k,al,w,blur){S.filter=blur?`blur(${blur}px)`:'none';S.strokeStyle=`rgba(255,232,198,${al})`;S.lineWidth=w;S.beginPath();for(let y=-20;y<=H+20;y+=10)S.lineTo(cx(y)+amp(y)*k,y);S.stroke()}
+for(let i=-6;i<=6;i++)wave(i/6,.05+.08*Math.pow(Math.abs(i/6),3),9,4);
+wave(-1,.75,3.4,.6);wave(1,.55,3.4,1);wave(-.45,.22,2.4,1);wave(.3,.16,2.4,1.5);wave(.72,.2,2,1);
+S.restore();
+</script></body></html>

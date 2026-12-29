@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solar Maximum, a talk by Dr Imani Osei</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Schibsted+Grotesk:wght@500;600&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0}
+  .sheet{position:relative;width:1080px;height:1350px;overflow:hidden;background:#f6bccd;color:#0f2f27;font-family:"Schibsted Grotesk",sans-serif}
+  canvas{position:absolute;inset:0;width:1080px;height:1350px}
+  h1{position:absolute;margin:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .small{position:absolute;left:54px;right:54px;bottom:50px;display:grid;grid-template-columns:auto auto auto auto;justify-content:space-between;font-size:23px;line-height:1.28;font-weight:600;letter-spacing:-.005em}
+  .small p{margin:0}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <h1>Solar Maximum</h1>
+  <canvas id="c" width="2160" height="2700" role="img" aria-label="Negative photograph of a flare on the edge of the Sun. The words Solar Maximum follow the curve of its horizon and rise to a peak under the flare."></canvas>
+  <div class="small">
+    <p>A talk on living<br>with an active star</p>
+    <p>Dr Imani Osei<br>Thursday 11 March, 19:30</p>
+    <p>Old Observatory, Hall 2<br>Free, no booking</p>
+    <p>Image:<br>NASA/SDO</p>
+  </div>
+</main>
+<script>
+const S = 2, W = 1080, H = 1350, INK = '#0f2f27', M = 54;
+const c = document.getElementById('c'), g = c.getContext('2d'); g.scale(S, S);
+// the solar cycle: a quick rise and a slower fall, with its peak under the flare
+const cycle = x => { const t = (x - W/2)/(W/2 - M); return Math.exp(-Math.pow(Math.abs(t)/(t < 0 ? .52 : .60), 2)*.95); };
+const PEAK = 470, EDGE = 890, FOOT = 1204, HEAD = 54, GAP = 20;
+const seam = x => EDGE - (EDGE - PEAK)*(cycle(x) - cycle(M))/(1 - cycle(M));
+function word(text, top, bottom, gapPx){
+  // draw the word large and flat, then set every column of it between two curves
+  const F = 900, o = document.createElement('canvas'), k = o.getContext('2d');
+  o.width = 6000; o.height = 1400; k.font = `${F}px Anton`; k.fillStyle = INK; k.letterSpacing = gapPx + 'px';
+  k.fillText(text, 200, 1150);
+  const cap = k.measureText('H').actualBoundingBoxAscent;
+  // left and right edge of the ink, so both words meet the margins exactly
+  const all = k.getImageData(0, 0, o.width, o.height).data; let a = 1e9, b = 0;
+  for (let y = 200; y < 1200; y += 6) for (let x = 0; x < o.width; x++) if (all[(y*o.width + x)*4 + 3] > 128){ if (x < a) a = x; if (x > b) b = x; }
+  const w = W - 2*M, step = 1/S;
+  for (let x = 0; x < w; x += step){
+    const X = M + x, t = top(X), h = bottom(X) - t;
+    g.drawImage(o, a + (b - a)*x/w, 1150 - cap - 12, (b - a)*step/w, cap + 24, X, t - h*12/cap, step, h*(1 + 24/cap));
+  }
+}
+const img = new Image(); img.src = 'poster-sun.webp';
+Promise.all([document.fonts.load('900px Anton', 'SOLARMXIU'), img.decode()]).then(() => {
+  word('SOLAR', () => HEAD, x => seam(x) - GAP, 14);
+  word('MAXIMUM', x => seam(x), () => FOOT, 14);
+  // the letters are the window: the Sun shows only through them, and the flare burns out to paper
+  const k = 1.55, fx = 708, fy = 442;
+  g.globalCompositeOperation = 'source-atop';
+  g.drawImage(img, 528 - fx*k, PEAK + 42 - fy*k, img.width*k, img.height*k);
+  g.globalCompositeOperation = 'source-over';
+});
+</script>
+</body>
+</html>

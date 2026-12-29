@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Queue: order ahead</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#D7DDBF;--ink:#1B2414;--soft:#465038;--line:rgba(27,36,20,.18);--late:#A2320F;--light:#F3F5E6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:390px;height:844px;overflow:hidden;position:relative;background:var(--ground);color:var(--ink);font-family:"Familjen Grotesk","Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.status{position:absolute;left:0;top:0;width:390px;height:59px;padding:19px 28px 0 36px;display:flex;justify-content:space-between;font-size:17px;font-weight:700}
+header{position:absolute;left:20px;right:20px;top:60px;display:flex;justify-content:space-between;align-items:baseline}
+h1{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1}
+header p{font-size:16px;font-weight:600}
+.bun{position:absolute;width:166px;height:166px;transition:transform .55s cubic-bezier(.3,.8,.2,1),opacity .4s;pointer-events:none}
+.yours{position:absolute;left:131px;top:333px;width:128px;height:28px;border-radius:14px;background:var(--ink);color:var(--light);font-size:14px;font-weight:700;text-align:center;line-height:28px;opacity:0;transition:opacity .35s}
+#buns{position:absolute;left:0;top:0;width:390px;height:380px;overflow:hidden}
+.left{position:absolute;left:20px;top:367px;font-size:23px;font-weight:700;letter-spacing:-.01em}
+.usual{position:absolute;left:20px;right:20px;top:407px;border-top:1.5px solid var(--ink);padding-top:11px;display:flex;justify-content:space-between;align-items:flex-end}
+.usual small{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:3px}
+.usual strong{font-size:18px;font-weight:600;line-height:1.2;display:block}
+.usual b{font-size:34px;line-height:.9;letter-spacing:-.03em}
+h2{position:absolute;left:20px;top:497px;font-size:14px;font-weight:600;color:var(--soft)}
+ol{position:absolute;left:12px;right:12px;top:520px;list-style:none}
+li{height:74px;margin-bottom:6px}
+.slot{width:100%;height:74px;border-radius:18px;display:grid;grid-template-columns:96px 1fr auto;align-items:center;padding:0 10px 0 14px;text-align:left;box-shadow:inset 0 0 0 1.5px var(--line);transition:background .25s}
+.time{font-size:32px;font-weight:700;letter-spacing:-.035em}
+.cups{display:flex;gap:3px;height:20px;margin-bottom:4px}
+.cups svg{width:19px;height:20px}
+.places{display:block;font-size:14px;font-weight:600;line-height:1}
+.go{height:48px;min-width:88px;padding:0 9px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.next{background:var(--ink);color:var(--light);box-shadow:none}
+.next .go{background:var(--light);color:var(--ink);box-shadow:none}
+.next .places{color:#FFB59A}
+.full{box-shadow:none;cursor:default;height:34px;color:#59624B}
+li.f{height:34px}
+.full .time{font-size:24px;text-decoration:line-through;text-decoration-thickness:2px}
+.full .places{font-size:15px}
+.booked{background:var(--light);box-shadow:inset 0 0 0 2px var(--ink)}
+.booked .go{box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+.sr{position:absolute;left:-9999px}
+.home{position:absolute;left:128px;bottom:8px;width:134px;height:5px;border-radius:3px;background:var(--ink)}
+@media (prefers-reduced-motion:reduce){.bun,.slot{transition:none}}
+</style></head><body>
+<div class="status"><span>08:12</span>
+<svg width="68" height="13" viewBox="0 0 68 13" fill="#1B2414" aria-hidden="true"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M32 2.2c3 0 5.700 1.100 7.700 3l-1.600 1.700C36.500 5.400 34.400 4.500 32 4.500s-4.500.900-6.100 2.400l-1.600-1.700c2-1.900 4.700-3 7.700-3zm0 4.500c1.800 0 3.300.7 4.500 1.800L32 13l-4.5-4.500c1.200-1.100 2.7-1.8 4.500-1.8z"/><rect x="43.500" y=".5" width="21" height="12" rx="3.500" fill="none" stroke="#1B2414" opacity=".45"/><rect x="45.500" y="2.500" width="17" height="8" rx="2"/><path d="M66 4.500v4c1-.3 1.600-1.100 1.600-2s-.6-1.700-1.600-2z" opacity=".45"/></svg></div>
+<header><h1>Queue</h1><p>Saturday 14 March</p></header>
+
+<div id="buns" aria-hidden="true">
+<img class="bun" src="bun-1.webp" alt="" style="left:-8px;top:93px">
+<img class="bun" src="bun-2.webp" alt="" style="left:112px;top:88px">
+<img class="bun" src="bun-3.webp" alt="" style="left:232px;top:96px">
+<img class="bun" src="bun-4.webp" alt="" style="left:49px;top:196px">
+<img class="bun" src="bun-5.webp" alt="" style="left:175px;top:200px">
+<span class="yours" id="yours">These 2 are yours</span>
+</div>
+<p class="left" id="left">5 cardamom buns left today</p>
+<section class="usual"><div><small>Your usual</small><strong>1 flat white<br>2 cardamom buns</strong></div><b>£9.40</b></section>
+<h2 id="h">Tap a pick-up time to order it</h2>
+<ol id="slots"></ol>
+<p class="sr" role="status" id="say"></p>
+<div class="home"></div>
+<script>
+const cup='<svg viewBox="0 0 19 20" aria-hidden="true"><path fill="currentColor" d="M3.200 0h12.600l.4 2.600h1.3a.8.8 0 0 1 .8.8v1.800H.7V3.400a.8.8 0 0 1 .8-.8h1.3zM2 6.6h15l-1.6 12.2a1.4 1.4 0 0 1-1.4 1.2H5a1.4 1.4 0 0 1-1.400-1.2z"/></svg>';
+const tick='<svg viewBox="0 0 19 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M2 11l5 5L17 4"/></svg>';
+const data=[['08:20',0],['08:25',1],['08:30',4],['08:35',6]];
+let booked=null;
+const list=document.getElementById('slots');
+function draw(){
+  list.innerHTML=data.map(([t,n])=>{
+    if(!n)return `<li class="f"><button class="slot full" disabled><span class="time">${t}</span><span class="places">Full</span><span></span></button></li>`;
+    const mine=booked===t, left=mine?n-1:n;
+    const cls=mine?' booked':(!booked&&t==='08:25'?' next':'');
+    const words=mine?'Your order is in':left===1?'Last place':left+' places';
+    const act=mine?'Undo':booked?'Move':'Order';
+    const label=mine?`Undo your ${t} order`:`${booked?'Move your order to':'Order your usual for'} ${t}, £9.40, ${n===1?'1 place':n+' places'} left`;
+    return `<li><button class="slot${cls}" data-t="${t}" aria-label="${label}"><span class="time">${t}</span><span><span class="cups">${mine?tick:cup.repeat(left)}</span><span class="places">${words}</span></span><span class="go">${act}</span></button></li>`;
+  }).join('');
+  document.querySelectorAll('.bun').forEach((b,i)=>{b.style.transform=booked&&i>2?'translateY(2px)':''});
+  document.getElementById('yours').style.opacity=booked?1:0;
+  document.getElementById('left').textContent=booked?'3 cardamom buns left today':'5 cardamom buns left today';
+  document.getElementById('h').textContent=booked?'Pick up at '+booked:'Tap a pick-up time to order it';
+}
+list.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;booked=booked===b.dataset.t?null:b.dataset.t;draw();
+  document.getElementById('say').textContent=booked?'Ordered for '+booked:'Order undone';
+  const n=list.querySelector(`[data-t="${b.dataset.t}"]`);n&&n.focus({preventScroll:true})});
+if(location.hash==='#done')booked='08:25';
+draw();
+</script>
+</body></html>

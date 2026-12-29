@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Slipway</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@800&family=Overpass:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* A car deck seen from above: green deck paint, white lane lines, stencilled numbers. Yellow is only ever your own place. */
+:root{
+  --deck:#1f5a47; --deck-low:#19493a; --hold:#12362b;
+  --paint:#f1efe4; --soft:#bfd3c8; --line:rgba(241,239,228,.34);
+  --you:#ffc62e; --ink:#1c2410;
+  --card:#efe7d2; --card-ink:#2b2a20;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--hold)}
+body{font:400 16px/1.3 Overpass,"Highway Gothic",Arial,sans-serif;color:var(--paint);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--paint);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.app{position:relative;width:100%;max-width:430px;min-height:844px;height:100dvh;margin:0 auto;overflow:hidden;background:var(--deck);--m:20px}
+
+/* status bar */
+.status{height:50px;padding:17px 30px 0 38px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px}
+.status svg{display:block}
+
+/* next boat */
+.next{position:relative;padding:12px var(--m) 0}
+.where{display:flex;justify-content:space-between;font-size:16px;line-height:20px}
+.where h1{font-size:16px;font-weight:700}
+.where span{color:var(--soft)}
+.time{display:flex;align-items:flex-start;font-family:"Big Shoulders Stencil",Impact,sans-serif;font-weight:800;line-height:.74;letter-spacing:-.012em;white-space:nowrap;margin:26px 0 0 -5px;height:172px;font-size:215px}
+.time i{flex:none;width:27px;height:27px;margin:63px 8px 0 6px;background:currentColor;box-shadow:0 72px 0 currentColor}
+.facts{display:grid;grid-template-columns:200px 1fr;margin-top:18px;color:var(--soft);line-height:20px}
+.facts strong{display:block;font-size:26px;line-height:30px;font-weight:700;letter-spacing:-.01em;color:var(--paint)}
+#mine{fill:none;stroke:var(--you);stroke-width:5}
+#ghost{fill:none;stroke:var(--you);stroke-width:2;transition:opacity .2s}
+.booked #ghost{opacity:0}
+
+/* the deck: fourteen free places */
+.deck{position:absolute;left:0;right:0;top:388px;height:160px}
+.deck svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.deck .l{stroke:var(--paint);stroke-width:3;fill:none}
+.left{position:absolute;left:var(--m);right:var(--m);top:360px;display:flex;justify-content:space-between;font-weight:700}
+
+.left .w{font-weight:400;color:var(--soft)}
+
+/* action */
+.act{position:absolute;left:var(--m);right:var(--m);top:548px;height:64px}
+.go{position:absolute;inset:0;width:100%;border-radius:6px;background:var(--you);color:var(--ink);font-weight:700;font-size:20px;line-height:64px;padding-top:2px;transition:transform .12s,opacity .18s}
+.go:active{transform:scale(.97)}
+.done{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;border-radius:6px;box-shadow:inset 0 0 0 3px var(--you);padding:2px 6px 0 18px;opacity:0;visibility:hidden;transition:opacity .2s}
+.done b{font-size:18px}
+.done button{height:52px;padding:0 14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.booked .go{opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}
+.booked .done{opacity:1;visibility:visible}
+#car{transform:translate(0,118px);opacity:0;transition:transform .42s cubic-bezier(.65,.05,.36,1),opacity .1s}
+.booked #car{transform:none;opacity:1}
+
+/* later boats */
+.later{position:absolute;left:0;right:0;top:632px;bottom:0;background:var(--hold);padding:6px var(--m) 0;list-style:none}
+.later li{display:grid;grid-template-columns:92px 1fr auto;align-items:baseline;height:46px;line-height:46px}
+.later .t{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.later s{color:var(--soft);text-decoration-thickness:2px}
+.later em{font-style:normal;color:var(--soft)}
+
+/* ten-trip ticket */
+.ticket{position:absolute;left:var(--m);right:var(--m);bottom:0;height:98px;color:var(--card-ink)}
+.ticket svg{position:absolute;inset:0;width:100%;height:100%}
+.ticket p{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;font-weight:700;line-height:20px}
+.home{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--card-ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <div class="status num" aria-hidden="true"><span>16:52</span>
+    <svg width="50" height="14" viewBox="0 0 50 14" fill="#f1efe4"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y=".5" width="3" height="12.5" rx="1"/><rect x="26" y="1" width="20" height="11.500" rx="3.400" fill="none" stroke="#f1efe4" stroke-opacity=".55"/><rect x="28" y="3" width="13" height="7.500" rx="1.700"/><rect x="47.500" y="4.800" width="1.700" height="4" rx=".8" opacity=".6"/></svg>
+  </div>
+
+  <section class="next" aria-label="Next boat">
+    <div class="where"><h1>Next boat to the mainland</h1><span>Fri 6 Nov</span></div>
+    <time class="time num" id="time" datetime="17:10" aria-label="17:10"><span aria-hidden="true">17</span><i aria-hidden="true"></i><span aria-hidden="true">10</span></time>
+    <div class="facts"><p>Leaves in 18 min<strong>On time</strong></p><p>Boarding at<strong>Pier 2</strong></p></div>
+  </section>
+
+  <p class="left"><span id="count" aria-live="polite">14 car places left</span><span class="w">Foot passengers walk on</span></p>
+  <div class="deck" aria-hidden="true"><svg id="deck" viewBox="0 0 390 160"></svg></div>
+
+  <div class="act">
+    <button class="go" id="go">Reserve a car place</button>
+    <div class="done" role="status"><b id="msg"></b><button id="undo">Undo</button></div>
+  </div>
+
+  <ul class="later num" aria-label="Later boats">
+    <li><span class="t">18:45</span><span>15 min late</span><em>was <s>18:30</s></em></li>
+    <li><span class="t"><s>20:00</s></span><span>Cancelled</span><em>High wind</em></li>
+  </ul>
+
+  <section class="ticket" aria-label="10-trip ticket, 3 trips left"><svg id="tix" viewBox="0 0 350 98" aria-hidden="true"></svg><p><span>Slipway 10-trip ticket</span><span>3 trips left</span></p></section>
+  <div class="home" aria-hidden="true"></div>
+</main>
+<script>
+const app = document.getElementById('app'), $ = id => document.getElementById(id);
+// the deck: seven lanes, two places long. All fourteen are free; the yellow one is the place you would get
+const X0 = 20, W = 50, H = 80, Y0 = 0, L = [];
+for (let i = 0; i <= 7; i++) L.push(`<path class="l" d="M${X0 + i * W} ${Y0}v${H * 2}"/>`);
+for (let i = 0; i < 7; i++) for (let r = 0; r <= 1; r++) L.push(`<path class="l" d="M${X0 + i * W + 13} ${Y0 + r * H}h${W - 26}"/>`);
+const bx = X0 + 3 * W, by = Y0 + H;
+L.push(`<path id="mine" d="M${bx} ${by + H}V${by}h${W}v${H}"/>`);
+L.push(`<g id="car"><g transform="translate(${bx + 9} ${by + 8})">
+  <path d="M8 0h16q6 0 7 7l1 12v36q0 11-9 11H9Q0 66 0 55V19L1 7Q2 0 8 0z" fill="#ffc62e"/>
+  <path d="M5 21q11-6 22 0l-2.500 9h-17z" fill="#1c2410"/><path d="M7 52h18l2 7q-11 3-22 0z" fill="#1c2410"/>
+  <path d="M7 33h18v16H7z" fill="#e9ae14"/><path d="M3 4h6v3H3zM23 4h6v3h-6z" fill="#f1efe4"/></g></g>`);
+L.push(`<path id="ghost" transform="translate(${bx + 9} ${by + 8})" d="M8 0h16q6 0 7 7l1 12v36q0 11-9 11H9Q0 66 0 55V19L1 7Q2 0 8 0zM5 21q11-6 22 0l-2.500 9h-17z"/>`);
+L.unshift(`<rect x="${X0}" y="${Y0}" width="${W * 7}" height="${H * 2}" fill="#28674f"/>`);
+$('deck').innerHTML = L.join('');
+// the ticket: seven holes punched right through, three trips still printed
+let holes = '', left = '';
+for (let i = 0; i < 10; i++) { const x = 27 + i * 32.900, y = 58;
+  if (i < 7) holes += `M${x - 10} ${y}a10 10 0 1 0 20 0a10 10 0 1 0-20 0z`;
+  else left += `<circle cx="${x}" cy="${y}" r="11.500" fill="none" stroke="#2b2a20" stroke-width="2"/><text x="${x}" y="${y + 5.500}" text-anchor="middle" font-size="15" font-weight="700" fill="#2b2a20">${i + 1}</text>`; }
+$('tix').innerHTML = `<path fill-rule="evenodd" fill="#efe7d2" d="M4 0H346q4 0 4 4V98H0V4Q0 0 4 0z${holes}"/>${left}`;
+
+const set = on => { app.classList.toggle('booked', on);
+  $('count').textContent = (on ? 13 : 14) + ' car places left';
+  $('msg').textContent = on ? 'Car place reserved, 17:10' : '';
+  (on ? $('undo') : $('go')).focus({ preventScroll: true }); };
+$('go').onclick = () => set(true);
+$('undo').onclick = () => set(false);
+</script>
+</body>
+</html>

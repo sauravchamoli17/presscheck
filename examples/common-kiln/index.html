@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Common Kiln, a shared pottery kiln in Stoke-on-Trent</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A shared pottery kiln in Stoke-on-Trent for people who make pots at home and have nowhere to fire them. £14 a shelf.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400..700&display=block">
+<style>
+  :root{--ink:#121838;--cobalt:#1d3fc0;--clay:#f1d8ca;--u:calc(max(100vw,160svh)/1440)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--clay);color:var(--ink);font:600 calc(20.5*var(--u))/1.42 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,p{margin:0}
+  button,a{font:inherit;color:inherit}
+
+  /* The stage is measured in --u: 1/1440 of the picture's width. Shelf tops sit at 278, 482, 686 and 890. */
+  .stage{position:relative;height:max(100svh,49vw);overflow:hidden}
+  .kiln{position:absolute;left:0;top:0;width:calc(1440*var(--u));height:calc(900*var(--u))}
+  .kiln picture,.kiln img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .kiln .st{opacity:0;transition:opacity .9s cubic-bezier(.65,.05,.36,1)}
+  [data-step="1"] .raw,[data-step="2"] .fire{opacity:1}
+  [data-step="2"] .raw{opacity:1;transition-delay:.9s}
+
+  header{position:absolute;z-index:4;left:calc(58*var(--u));right:calc(58*var(--u));top:0;height:calc(62*var(--u));display:flex;align-items:center;gap:calc(18*var(--u));font-size:calc(17*var(--u));font-weight:600}
+  header b{font:800 calc(29*var(--u))/1 Anybody,sans-serif;font-stretch:78%;letter-spacing:-.01em}
+  header .when{margin-left:auto}
+
+  h1{position:absolute;inset:0;z-index:2;pointer-events:none;color:#141b46;opacity:.95;font-family:Anybody,Impact,sans-serif;font-weight:760;letter-spacing:-.015em}
+  h1 span{position:absolute;left:calc(56*var(--u));white-space:nowrap;line-height:0;font-size:calc(var(--s,172)*var(--u));font-stretch:var(--w);transition:none}
+  h1 span:nth-child(1){top:calc(278*var(--u))} h1 span:nth-child(2){top:calc(482*var(--u))}
+  h1 span::after{content:"";display:inline-block;height:0}
+  h1 span{transform:translateY(-.283em)}
+  .ph{display:none}
+
+  .talk{position:absolute;z-index:3;left:calc(58*var(--u));width:calc(690*var(--u));top:calc(505*var(--u));height:calc(181*var(--u));display:flex;flex-direction:column;justify-content:flex-end}
+  .talk p.say{font-size:calc(21.5*var(--u));line-height:1.38;max-width:calc(630*var(--u));margin-bottom:auto;padding-top:calc(30*var(--u));text-wrap:pretty}
+  .act{display:flex;align-items:flex-end;gap:calc(24*var(--u))}
+  .book{min-height:calc(58*var(--u));padding:0 calc(28*var(--u));border:0;border-radius:calc(7*var(--u)) calc(7*var(--u)) 0 0;background:var(--cobalt);color:#fff;font-weight:650;font-size:calc(21*var(--u));cursor:pointer;transition:background .18s}
+  .book:hover{background:#16329c}
+  .book:active,.how:active{transform:scale(.98);transform-origin:50% 100%}
+  .price{font:760 calc(35*var(--u))/1 Anybody,sans-serif;font-stretch:72%;padding-bottom:calc(12*var(--u));white-space:nowrap}
+  .how{margin-left:auto;min-height:calc(48*var(--u));padding:0 0 calc(3*var(--u));background:none;border:0;font-weight:650;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em;cursor:pointer;white-space:nowrap}
+  .how:hover{text-decoration-thickness:3px}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+  /* the nine empty shelves can be picked */
+  .shelf{position:absolute;z-index:1;left:calc((42 + 242*var(--c))*var(--u));top:calc((97 + 204*var(--r))*var(--u));width:calc(238*var(--u));height:calc(204*var(--u));background:none;border:0;padding:0;cursor:pointer}
+  .shelf::after{content:"Yours";position:absolute;left:0;right:0;bottom:0;height:calc(23*var(--u));background:var(--cobalt);color:#fff;font-size:calc(15*var(--u));font-weight:650;line-height:calc(23*var(--u));text-align:left;padding-left:calc(16*var(--u));opacity:0;transition:opacity .15s}
+  .shelf:hover::after{opacity:.45;color:transparent}
+  .shelf[aria-pressed=true]::after{opacity:.94;color:#fff}
+  [data-step]:not([data-step="0"]) .shelf,[data-step]:not([data-step="0"]) :is(.book,.price){visibility:hidden}
+
+  @media (max-width:760px),(max-aspect-ratio:1/1){
+    :root{--u:calc(100vw/390)}
+    body{font-size:calc(17*var(--u));line-height:1.38}
+    .stage{height:auto;min-height:100svh;display:flex;flex-direction:column;background:var(--clay);transition:background .9s}
+    [data-step="2"].stage{background:#f08a35}
+    .kiln{position:relative;flex:none;width:100%;height:calc(585*var(--u))}
+    .kiln::after{content:"";position:absolute;inset:auto 0 -1px;height:calc(10*var(--u));background:linear-gradient(transparent,var(--clay))}
+    [data-step="2"] .kiln::after{background:linear-gradient(transparent,#f08a35)}
+    header{left:calc(16*var(--u));right:calc(16*var(--u));height:calc(56*var(--u));font-size:calc(15*var(--u))}
+    header b{font-size:calc(26*var(--u))}
+    header .where{margin-left:auto} header .when{display:none}
+    .wide{display:none} .ph{display:block}
+    h1 span{left:calc(13*var(--u));--s:76}
+    h1 span:nth-child(1){top:calc(144.6*var(--u))} h1 span:nth-child(2){top:calc(228.3*var(--u))} h1 span:nth-child(3){top:calc(312*var(--u))}
+    .talk{position:static;width:auto;height:auto;flex:1;padding:0 calc(16*var(--u)) calc(6*var(--u))}
+    .talk p.say{padding:0;text-wrap:balance;font-size:inherit;max-width:none;margin-bottom:calc(18*var(--u))}
+    .act{flex-wrap:wrap;align-items:center;gap:0 calc(16*var(--u))}
+    .price{padding:0;font-size:calc(30*var(--u));order:-1}
+    .book{flex:1;min-height:max(52px,calc(56*var(--u)));border-radius:calc(7*var(--u));font-size:calc(19*var(--u))}
+    .how{margin:0 auto;flex-basis:100%;min-height:46px}
+    [data-step]:not([data-step="0"]) :is(.book,.price){display:none}
+    .shelf{left:calc((4 + 95.9*var(--c))*var(--u));top:calc((70 + 83.7*var(--r))*var(--u));width:calc(95*var(--u));height:calc(83.7*var(--u))}
+    .shelf::after{height:calc(9.4*var(--u));font-size:0}
+  }
+  @media (min-width:761px){.short{display:none}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="stage" data-step="0">
+  <header><b>Common Kiln</b><span class="where">Stoke-on-Trent</span><span class="when">Fired every Friday night, opened Sunday at noon</span></header>
+  <div class="kiln">
+    <picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="kiln-phone-fired.jpg"><img src="kiln-fired.jpg" width="2880" height="1800" alt="Looking into the open kiln. Of its 24 shelves, 15 are loaded with blue, white and green pots and 9 are empty."></picture>
+    <h1 id="h"></h1>
+    <div id="shelves" role="group" aria-label="Free shelves this week"></div>
+  </div>
+  <section class="talk">
+    <p class="say" id="say" aria-live="polite"></p>
+    <div class="act">
+      <button class="book" id="book" type="button">Book a shelf</button>
+      <span class="price" id="price">£14 a shelf</span>
+      <button class="how" id="how" type="button">How firing works</button>
+    </div>
+  </section>
+</main>
+<script>
+const $=q=>document.querySelector(q),stage=$('.stage');
+const about='A shared pottery kiln for people who make pots at home and have nowhere to fire them.<span class="short"> Fired every Friday night, opened Sunday at noon.</span>';
+// lines on the shelves: [words, width axis] for the wide picture and for the phone
+const steps=[
+ {t:'9 shelves left this Friday',wide:[['9 shelves left',58],['this Friday',71.5]],ph:[['9 shelves',72],['left this',83.5],['Friday',104]],say:about,next:'How firing works'},
+ {t:'Raw pots go in on Friday',wide:[['Raw pots go',63],['in on Friday',67.5]],ph:[['Raw pots',72.5],['go in on',88],['Friday',104]],say:'Your pots go in raw: pale, chalky and easy to scratch. The door closes on them that night.',next:'Next: Friday night'},
+ {t:'Fired on Friday night',wide:[['Fired on',94],['Friday night',65]],ph:[['Fired on',84.5],['Friday',104],['night',118]],say:'The kiln heats until clay, shelf and brick all glow the same orange. Then it cools with the door still shut.',next:'Next: Sunday noon'},
+ {t:'Opened Sunday at noon',wide:[['Opened',99],['Sunday at noon',52.5]],ph:[['Opened',89.5],['Sunday',91],['at noon',88.5]],say:'We open the door and the glazes have turned to glass. Come and collect your pots.',next:'Back to this week’s shelves'}];
+let step=0;
+function show(n){step=n;const s=steps[n];
+  if(n&&!$('.st')){$('.kiln picture').insertAdjacentHTML('afterend',['raw','fire'].map(k=>`<picture class="st ${k}"><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="kiln-phone-${k}.jpg"><img src="kiln-${k}.jpg" alt=""></picture>`).join(''));void stage.offsetWidth}
+  stage.dataset.step=n;const h=$('#h');h.setAttribute('aria-label',s.t);
+  h.innerHTML=['wide','ph'].map(k=>`<div class="${k}" aria-hidden="true">${s[k].map(([t,w,z])=>`<span style="--w:${w}%${z?`;--s:${z}`:''}">${t}</span>`).join('')}</div>`).join('');
+  $('#say').innerHTML=s.say;$('#how').textContent=s.next}
+$('#how').onclick=()=>show((step+1)%4);
+// nine free shelves
+const rows=['top','second','third'],picked=()=>document.querySelectorAll('.shelf[aria-pressed=true]').length;
+$('#shelves').innerHTML=[0,1,2].flatMap(r=>[0,1,2].map(c=>`<button type="button" class="shelf" style="--r:${r};--c:${c}" aria-pressed="false" aria-label="Free shelf, ${rows[r]} row, number ${c+1} from the left, £14"></button>`)).join('');
+function count(){const n=picked();$('#book').textContent=n>1?`Book ${n} shelves`:'Book a shelf';$('#price').textContent=n>1?`£${14*n} for ${n}`:'£14 a shelf'}
+$('#shelves').onclick=e=>{const b=e.target.closest('.shelf');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');$('#say').innerHTML=about;count()};
+$('#book').onclick=()=>{if(!picked()){$('.shelf').setAttribute('aria-pressed','true');count()}const n=picked();
+  $('#say').textContent=`${n>1?n+' shelves':'One shelf'} picked, £${14*n}, for this Friday’s firing. Booking is not connected on this sample page.`};
+show(0);
+</script>
+</body>
+</html>

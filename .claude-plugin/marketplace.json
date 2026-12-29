@@ -1,0 +1,13 @@
+{
+  "name": "presscheck",
+  "owner": {"name": "Saurav Chamoli", "url": "https://github.com/sauravchamoli17"},
+  "metadata": {"description": "Presscheck, a skill that gives AI agents art direction and makes them look at their own work."},
+  "plugins": [
+    {
+      "name": "presscheck",
+      "source": "./",
+      "description": "Art direction for pages, posters, app screens and social graphics: a real idea, pictures made in code, and a forced look at the rendered result.",
+      "category": "design"
+    }
+  ]
+}

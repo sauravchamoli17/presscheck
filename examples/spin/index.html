@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spin: laundry room, Wed 21 January, 18:24</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F5C0C3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400..900&family=Sofia+Sans+Extra+Condensed:wght@600..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cloth:#F5C0C3;      /* white wash that met a red sock */
+  --ink:#2E0C1C;
+  --blue:#1C34CF;       /* laundry blue: only ever yours */
+  --on-blue:#FFE9E7;
+  --used:#DD8F9A;       /* someone else's */
+  --bad:#9C0A22;
+  --edge:24px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--cloth)}
+body{font-family:"Sofia Sans","Avenir Next",system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.2;-webkit-font-smoothing:antialiased}
+.screen{position:relative;width:390px;height:844px;margin:0 auto;overflow:hidden;background:var(--cloth)}
+.abs{position:absolute}
+.status{left:0;right:0;top:0;height:54px;padding:19px 28px 0 36px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.status svg{display:block}
+header{left:var(--edge);right:var(--edge);top:64px;display:flex;justify-content:space-between;align-items:baseline}
+h1{margin:0;font-size:22px;font-weight:900;letter-spacing:-.02em}
+header p{margin:0;font-size:16px;font-weight:500}
+.mine{left:var(--edge);right:var(--edge);top:106px;display:flex;justify-content:space-between;align-items:baseline;margin:0;font-size:28px;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.tub{left:0;top:140px;width:390px;height:330px;display:block}
+.big{font-family:"Sofia Sans Extra Condensed","Avenir Next Condensed",sans-serif;font-weight:800;font-variant-numeric:lining-nums}
+.unit{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.gauge{font-weight:700;font-size:14px}
+ul{list-style:none;margin:0;padding:0;left:var(--edge);right:12px;display:grid;grid-template-columns:repeat(4,87px)}
+.washers{top:490px}
+.dryers{top:602px}
+li{min-width:0}
+.cell{display:block;width:100%;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left}
+.cell svg{display:block;width:60px;height:50px;overflow:visible;margin-left:-1px}
+.cell b{display:block;margin-top:7px;font-size:15px;font-weight:500;line-height:18px}
+.cell span{display:block;font-size:15px;font-weight:500;line-height:18px;white-space:nowrap}
+.free span{font-weight:800}
+.yours span{font-weight:800;color:var(--blue)}
+.bad span{font-weight:800;letter-spacing:-.01em;color:var(--bad)}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:10px}
+.act{left:var(--edge);right:var(--edge);top:726px;height:76px}
+.hold,.held{position:absolute;inset:0;width:100%;display:flex;align-items:center;gap:14px;padding:0 20px 0 15px;border-radius:15px;font:inherit;font-size:23px;font-weight:800;letter-spacing:-.02em;text-align:left;font-variant-numeric:tabular-nums}
+.hold{border:0;background:var(--blue);color:var(--on-blue);transition:transform .12s cubic-bezier(.2,.8,.2,1)}
+.hold:active{transform:scale(.97)}
+.hold:focus-visible{border-radius:15px}
+.held{border:5px solid var(--ink);padding:0 6px 0 10px;gap:12px;font-size:21px}
+.held small{display:block;font-size:17px;font-weight:500;letter-spacing:0;line-height:20px}
+.held .undo{margin-left:auto;height:56px;padding:0 12px;border:0;background:none;font:inherit;font-size:17px;font-weight:700;letter-spacing:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+[hidden]{display:none!important}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.hold{transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<main class="screen">
+  <div class="abs status" aria-hidden="true">
+    <span>18:24</span>
+    <svg width="70" height="14" viewBox="0 0 70 14" fill="currentColor">
+      <rect x="0" y="9" width="3.4" height="5" rx="1"/><rect x="5" y="6.4" width="3.4" height="7.6" rx="1"/><rect x="10" y="3.4" width="3.4" height="10.6" rx="1"/><rect x="15" y="0" width="3.4" height="14" rx="1"/>
+      <path d="M31.5 13.6l-2.6-3a3.7 3.7 0 0 1 5.2 0zM26.9 8.5a6.5 6.5 0 0 1 9.2 0l-1.4 1.6a4.5 4.5 0 0 0-6.4 0zM24.3 5.6a10.2 10.2 0 0 1 14.4 0l-1.4 1.6a8.1 8.1 0 0 0-11.6 0z"/>
+      <rect x="44.7" y=".7" width="21.6" height="12.6" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="46.8" y="2.8" width="14" height="8.4" rx="1.8"/><path d="M67.8 4.8v4.4c.9-.3 1.5-1.200 1.500-2.200s-.6-1.900-1.500-2.200z"/>
+    </svg>
+  </div>
+
+  <header class="abs"><h1>Spin</h1><p><time datetime="2026-01-21">Wed 21 January</time></p></header>
+
+  <p class="abs mine"><span>Your wash</span><span>ends 18:46</span></p>
+
+  <!-- the care-label wash tub, filled to the minutes left -->
+  <svg class="abs tub" viewBox="0 0 390 330" role="img" aria-label="22 minutes left in washer 3">
+    <defs>
+      <clipPath id="inside"><path d="M24 0H366L334 316H56Z"/></clipPath>
+      <clipPath id="wet"><path id="wave"/></clipPath>
+    </defs>
+    <g id="dry" fill="var(--ink)">
+      <g clip-path="url(#inside)"><use href="#marks"/></g>
+      <use href="#num"/>
+    </g>
+    <g clip-path="url(#inside)"><g clip-path="url(#wet)">
+      <rect width="390" height="330" fill="var(--blue)"/>
+      <g fill="var(--on-blue)">
+        <g id="marks">
+          <g id="ticks"></g>
+        </g>
+        <g id="num"><text class="big" id="n22" x="58" y="288" font-size="296">22</text></g>
+        <text class="unit" x="287" y="288">min</text>
+      </g>
+    </g></g>
+    <path d="M24 14L56 316H334L366 14" fill="none" stroke="var(--ink)" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>
+
+  <ul class="abs washers" aria-label="Washers" id="washers"></ul>
+  <ul class="abs dryers" aria-label="Dryers" id="dryers"></ul>
+
+  <div class="abs act">
+    <button class="hold" id="hold" type="button">
+      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="18.500" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+      <span>Hold dryer 2 for 18:46</span>
+    </button>
+    <div class="held" id="held" hidden>
+      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><g class="pop"><circle cx="23" cy="23" r="21" fill="var(--blue)"/><path d="M14 23.500l6.500 6.500L32.500 17" fill="none" stroke="var(--on-blue)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+      <span id="heldText"></span>
+      <button class="undo" id="undo" type="button">Undo</button>
+    </div>
+  </div>
+  <p class="sr" aria-live="polite" id="say"></p>
+</main>
+
+<script>
+// Example state for Wed 21 January, 18:24. Which two dryers are free is an assumption.
+const LEFT = 22, FULL = 30, END = '18:46';
+const washers = [{s:'free'},{s:'busy',min:9},{s:'mine',min:LEFT},{s:'bad'}];
+const dryers  = ['busy','free','busy','free'];
+let held = 0;
+
+// ---- big tub: 9 px of water per minute, floor at 310
+const FLOOR = 310, PX = 9, $ = id => document.getElementById(id);
+$('ticks').innerHTML = [10,20,30].map(m => {
+  const y = FLOOR - m*PX, x = 334 + (316-y)*32/302 - 7;
+  return `<rect x="${x-16}" y="${y-2}" width="20" height="4"/><text class="gauge" x="${x-22}" y="${y+5}" text-anchor="end">${m}</text>`;
+}).join('');
+const wave = $('wave'), level = FLOOR - LEFT*PX;
+function slosh(t){
+  let d = 'M0 330V' + level;
+  for (let x = 0; x <= 390; x += 6)
+    d += `L${x} ${(level + 5*Math.sin(x/390*Math.PI*6 + t*1.1) + 2*Math.sin(x/390*Math.PI*2 - t*.7)).toFixed(1)}`;
+  wave.setAttribute('d', d + 'V330Z');
+}
+slosh(.6);
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
+  requestAnimationFrame(function go(t){ slosh(.6 + t/1000); requestAnimationFrame(go); });
+
+// ---- the same two care-label signs, small
+const tubSign = (w, i) => {
+  const top = w.min ? 44 - w.min/FULL*37 : 0, id = 'w' + i;
+  const line = y => `M0 ${y}q7.500 -5 15 0t15 0t15 0t15 0V50H0Z`;
+  const num = f => `<text x="30" y="${w.s==='mine'?40:37}" text-anchor="middle" font-size="${w.s==='mine'?27:31}" class="big" fill="${f}">${w.min}</text>`;
+  const water = w.min ? `<clipPath id="${id}"><path d="${line(top)}"/></clipPath><clipPath id="${id}t"><path d="M3 0H57L51.500 46H8.500Z"/></clipPath>
+    ${num('var(--ink)')}<g clip-path="url(#${id}t)"><g clip-path="url(#${id})"><rect width="60" height="50" fill="var(--${w.s==='mine'?'blue':'used'})"/>${num(w.s==='mine'?'var(--on-blue)':'var(--ink)')}</g></g>` : '';
+  const cross = w.s==='bad' ? '<path d="M5 3L55 47M55 3L5 47" stroke="var(--bad)" stroke-width="5" stroke-linecap="round"/>' : '';
+  return `<svg viewBox="0 0 60 50" aria-hidden="true">${water}<path d="M3 4L8.500 46H51.500L57 4" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>${cross}</svg>`;
+};
+const dryerSign = s => `<svg viewBox="0 0 60 50" aria-hidden="true"><rect x="3.500" y="2.500" width="53" height="45" rx="5" fill="none" stroke="var(--ink)" stroke-width="5"/>` +
+  (s==='free' ? '<circle cx="30" cy="25" r="12.500" fill="none" stroke="var(--ink)" stroke-width="5"/>' :
+   s==='mine' ? '<g class="pop"><circle cx="30" cy="25" r="15" fill="var(--blue)"/><path d="M23.500 25.500l4.500 4.500 8.500-9" fill="none" stroke="var(--on-blue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>' :
+                '<circle cx="30" cy="25" r="15" fill="var(--used)"/>') + '</svg>';
+
+$('washers').innerHTML = washers.map((w,i) => {
+  const c = {free:'free',mine:'yours',bad:'bad',busy:''}[w.s], t = {free:'Free',mine:'Yours',bad:'Out of order',busy:'Free 18:33'}[w.s];
+  return `<li><div class="cell ${c}">${tubSign(w,i)}<b>Washer ${i+1}</b><span>${t}</span></div></li>`;
+}).join('');
+
+function draw(){
+  $('dryers').innerHTML = dryers.map((s,i) => {
+    const n = i+1, me = held===n, state = me ? 'mine' : s;
+    const inner = `${dryerSign(state)}<b>Dryer ${n}</b><span>${me ? 'Yours' : s==='free' ? 'Free' : 'In use'}</span>`;
+    return s==='free' && !me
+      ? `<li><button type="button" class="cell free" data-n="${n}" aria-label="Dryer ${n}, free. Hold it for ${END}">${inner}</button></li>`
+      : `<li><div class="cell ${me?'yours':''}">${inner}</div></li>`;
+  }).join('');
+  $('hold').hidden = !!held; $('held').hidden = !held;
+  $('heldText').innerHTML = held ? `Dryer ${held} is yours <small>from ${END}</small>` : '';
+}
+function hold(n){ held = n; draw(); $('say').textContent = n ? `Dryer ${n} is held for you from ${END}.` : 'Dryer released.'; }
+$('hold').onclick = () => { hold(2); $('undo').focus({focusVisible:false}); };
+$('undo').onclick = () => { hold(0); $('hold').focus({focusVisible:false}); };
+$('dryers').onclick = e => { const b = e.target.closest('button'); if (b) { hold(+b.dataset.n); $('undo').focus({focusVisible:false}); } };
+draw();
+</script>
+</body>
+</html>
