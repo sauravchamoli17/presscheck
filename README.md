@@ -83,7 +83,7 @@ Made by the studio alone, from the three scene files in the guide:
 
 ## Limits
 
-- Tested on a Mac. The code is written for Linux and Windows as well, but nobody has run it there yet.
+- Designs were made and judged on a Mac. The tools' tests also pass on Linux (Ubuntu). Windows is written for, but nobody has run it there yet.
 - The studio is good at objects. It is not the way to make people, animals or whole streets.
 - Animals, people and large scenes in the examples were drawn in canvas or rendered in Blender, not in the built-in studio.
 - It is slow: 6 to 25 minutes per design in the one-line test, against about 3 without it.
