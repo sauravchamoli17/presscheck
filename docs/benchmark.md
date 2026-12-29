@@ -1,5 +1,35 @@
 # How it was tested, and what came out
 
+## Whole websites, app flows and redesigns (version 1.1)
+
+Plain briefs of a few lines, same model with and without the skill. A script photographed every screen, desktop and phone, and shuffled the two sides under letters. Two fresh AI judges per pair, with the letters swapped, scored idea, craft, picture, the whole piece and clarity, 1 to 10 each, 50 in all.
+
+| Model | Job | With Presscheck | Alone |
+|---|---|---|---|
+| Opus 5.6 | website, sauna workshop | **38, 39** | 30, 33 |
+| Opus 5.6 | app, five screens, tool lending | **40, 39** | 36, 35 |
+| Opus 5.6 | redesign, physiotherapy page | **39, 39** | 30, 32 |
+| Opus 5.6 | app, five screens, medicines | **42, 43** | 33, 33 |
+| Opus 5.6 | redesign, invoice app | **39, 40** | 28, 30 |
+| Opus 5.6 | website, adult swimming lessons | **40, 41** | 31, 35 |
+| Sonnet 5.6 | website, swimming school | **38, 38** | 25, 25 |
+| Sonnet 5.6 | app, five screens, medicines | **39, 39** | 24, 24 |
+| Sonnet 5.6 | redesign, invoice app | **35, 35** | 24, 26 |
+
+**All judges preferred the Presscheck side, on both models.** On single pictures Opus gained nothing from the skill (below); on whole pieces it does. The judges gave the same reason each time: one idea that has a different job on every screen, where the other side had a good first screen and then a template.
+
+What the winners were still marked down for: parts of a headline covered, a date control that is hard to use, long empty stretches, a product shown with grey bars instead of words, big figures set too tight, shoes standing on the price, a name in the last picture cropped on the phone. Each became a rule or a check in the skill afterwards.
+
+![Sonnet 5.6, alone and with Presscheck](whole-sonnet.webp)
+
+![Opus 5.6, first round, alone and with Presscheck](whole-opus.webp)
+
+![Opus 5.6, second round, alone and with Presscheck](whole-opus-2.webp)
+
+**Limits.** One run per job and side. The judges are AI, from the same family as the designer. The skill was edited between the jobs, so this measures its development, not one frozen version. It is slower: 3 to 7 minutes on Sonnet against about 1, and 16 to 35 on Opus against 3 to 10. Most of the Opus pictures were rendered in Blender.
+
+## Single pictures (version 1.0)
+
 Same brief, same model, with and without the skill. The designs were rendered, shuffled under letters, and scored by two fresh AI judges per round that did not know who made what: idea, craft, picture, clarity, 1 to 10 each, 40 in all.
 
 | Round | Briefs | Presscheck | Claude alone | Charles Liu's skills | Anthropic frontend-design |

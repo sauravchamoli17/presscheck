@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stride Physiotherapy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600&display=swap">
+<style>
+:root{--ground:#bfd0cd;--ink:#0f2523;--film:#0a1514;--bone:#eef3ee;--loud:#f0481e;--edge:clamp(20px,3.4vw,64px);--big:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 20px/1.5 "Sofia Sans",system-ui,sans-serif;color:var(--ink);background:var(--ground);}
+html,body{overflow-x:clip}
+img{display:block;height:auto}
+a{color:inherit}
+h1,h2,h3,.name{font-family:var(--big);font-weight:800;letter-spacing:-.015em;line-height:.86;text-wrap:balance}
+h2{font-size:clamp(84px,13vw,220px);margin-left:-.03em}
+h3{font-size:clamp(52px,5.6vw,92px)}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+
+nav{position:absolute;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px var(--edge)}
+nav b{font:800 46px/1 var(--big);letter-spacing:-.01em}
+nav div{display:flex;gap:clamp(18px,2.4vw,40px)}
+nav a{text-decoration:none;padding:10px 0;font-weight:600;font-size:18px;text-underline-offset:6px;text-decoration-thickness:2px}
+nav a:hover{text-decoration-line:underline}
+
+/* the shoe hangs through the first screen into the film */
+.hero{--u:clamp(120px,min(16.2vw,(100svh - 314px)/2.42),330px);position:relative;min-height:max(100svh,600px);display:flex;flex-direction:column;justify-content:flex-end;padding:96px var(--edge) clamp(32px,5.5svh,60px)}
+.place{position:absolute;top:34px;left:calc(var(--edge) + 132px);font-size:18px;line-height:1.4}
+h1{font-size:var(--u);line-height:.8;margin:0 0 clamp(20px,3.6svh,44px) -.03em;position:relative;z-index:1}
+h1 span{display:block}
+.shoe{position:absolute;z-index:2;pointer-events:none;top:calc(var(--u)*-.1);left:calc(var(--edge) + var(--u)*2.2);height:calc(var(--u)*5.75);width:auto;max-width:none}
+.hero p{max-width:27em;position:relative;z-index:3}
+.act{display:flex;align-items:center;gap:32px;margin-top:24px;position:relative;z-index:3}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:0 30px;background:var(--loud);color:#160602;font-weight:600;font-size:21px;text-decoration:none;border-radius:4px;transition:transform .12s cubic-bezier(.2,.8,.2,1),background-color .15s}
+.btn:hover{background:#ff5f36}.btn:active{transform:scale(.97)}
+.more{font-weight:600;padding:12px 0;text-underline-offset:6px;text-decoration-thickness:2px}.more:hover{text-decoration-thickness:4px}
+
+/* the film */
+#treatments{color:var(--bone)}
+.dark{background:var(--film);padding:clamp(150px,24svh,240px) 0 150px}
+#treatments h2{padding:0 var(--edge)}
+.reel{display:grid;grid-template-rows:100%;grid-template-columns:minmax(0,27fr) minmax(0,73fr);gap:6px;margin-top:56px;height:clamp(440px,43vw,760px)}
+.reel img{width:100%;height:100%;object-fit:cover}
+.reel .side{object-position:100% 50%}
+.reel>*{border-block:1px solid #35514d}
+.words{display:grid;grid-template-columns:27fr 73fr;gap:6px;padding:36px 0 0}
+.words>div{grid-column:2;display:flex;gap:48px;align-items:flex-end;padding-right:var(--edge)}
+.words h3{flex:none}.words p,.look p{max-width:24em}
+.look{display:grid;grid-template-columns:27fr 73fr;gap:6px;margin-top:170px;align-items:end}
+.look>div:first-child{padding:0 24px 0 var(--edge)}.look p{margin-top:22px}
+.frames{display:flex;gap:6px;overflow:hidden}
+.frames img{flex:none;width:clamp(200px,16.6vw,320px);border-block:1px solid #35514d}
+
+.plan{color:var(--ink);position:relative;padding:150px var(--edge) 150px;display:grid;grid-template-columns:7fr 5fr;align-items:center}
+.plan img{width:122%;max-width:none;margin:-60px 0 -60px -18%}
+.plan>div{position:relative;z-index:1}
+.plan h3{font-size:clamp(84px,11vw,190px)}.plan p{font-size:clamp(22px,1.9vw,30px);line-height:1.35;margin-top:26px;max-width:17em}
+
+/* prices */
+#prices{padding:120px var(--edge) 140px;background:var(--bone)}
+table{width:100%;border-collapse:collapse;margin-top:34px}
+td{border-top:3px solid var(--ink);padding:16px 0 20px;vertical-align:bottom;font-size:clamp(22px,2vw,32px);line-height:1.25}
+tr:last-child td{border-bottom:3px solid var(--ink)}
+td:first-child{padding-bottom:30px;padding-right:20px}
+td:last-child{text-align:right;font:800 clamp(80px,9.6vw,160px)/.86 var(--big);letter-spacing:-.015em;white-space:nowrap}
+tr:first-child td:last-child{font-size:clamp(116px,21vw,350px);letter-spacing:-.025em}
+
+/* the team, by their shoes */
+#team{padding:140px var(--edge) 170px;position:relative}
+.crew{display:grid;grid-template-columns:repeat(3,1fr);margin-top:-40px}
+.crew>div{position:relative}
+.crew img{width:118%;max-width:none;margin-left:-9%}
+.crew h3{font-size:clamp(64px,8.2vw,140px);line-height:.82;position:relative;z-index:1;margin-top:-.62em}
+.crew p{margin-top:18px;max-width:15em}
+.crew>:nth-child(1){margin-top:150px}.crew>:nth-child(2){margin-top:0}.crew>:nth-child(3){margin-top:230px}
+
+/* booking: the print the shoe leaves */
+.cta{background:var(--loud);color:#160602;position:relative;overflow:hidden;padding:120px var(--edge) 200px}
+.cta h2{font-size:clamp(100px,19vw,330px);line-height:.8}
+.print{position:absolute;right:-2vw;top:-14%;height:150%;width:auto;pointer-events:none}
+.cta h2,.cta p{position:relative;z-index:1}
+.cta p{font-size:clamp(24px,2.4vw,38px);line-height:1.3;max-width:20em;margin-top:40px}
+.cta .btn{background:#160602;color:#fff;font:800 clamp(44px,5vw,76px)/1 var(--big);padding:18px 34px 20px;min-height:0}.cta .btn:hover{background:#3a1006}
+footer{position:relative;z-index:1;margin-top:-62px;color:#160602;padding:0 var(--edge) 34px;font-size:18px}
+
+@media(min-width:761px) and (max-aspect-ratio:1/1){.hero{min-height:0;padding-top:130px}}
+@media(max-width:760px){
+ body{font-size:18px}
+ nav{display:block;padding:16px 20px}nav b{font-size:42px}
+ nav div{justify-content:space-between;gap:0;margin-top:2px}nav a{font-size:16px;padding:10px 0;min-height:44px}
+ .place{top:27px;left:auto;right:20px;font-size:16px}
+ .hero{min-height:0;justify-content:flex-start;padding:128px 20px 0}
+ h1{font-size:21.6vw;margin-bottom:20px}
+ .act{flex-wrap:wrap;gap:6px 0;margin-top:20px}.act .btn{width:100%}
+ .more{margin:auto}
+ .shoe{position:relative;top:auto;left:auto;height:auto;width:172vw;margin:-25vw 0 -62vw -46vw}
+ .dark{padding:66vw 0 84px}
+ .reel{height:auto;grid-template:auto auto/1fr;margin-top:32px}
+ .reel .side{height:104vw}.reel .back{height:112vw;object-fit:contain}
+ .reel picture{border:0}
+ .words,.look{display:block;padding:26px 20px 0;margin:0}.words>div{display:block;padding:0}.words p{margin-top:12px}
+ .look{padding:84px 0 0}.look>div:first-child{padding:0 20px 26px}.look p{margin-top:12px}
+ .frames{display:grid;grid-template-columns:1fr 1fr}.frames img{width:100%}.frames img:nth-child(n+5){display:none}
+ .plan{display:block;padding:64px 20px 72px}.plan img{width:150%;margin:-20px 0 -20px -25%}
+ #prices{padding:64px 20px 72px}
+ table,tbody,tr,td{display:block}td:first-child{padding:14px 0 0;font-size:20px}td:last-child,tr:last-child td:first-child{border-bottom:0}
+ td:last-child{border-top:0;text-align:left;padding:6px 0 18px;margin-left:-.03em}tr:last-child td:last-child{border-bottom:3px solid}
+ tr:first-child td:last-child{font-size:37vw}
+ #team{padding:30px 20px 80px}
+ .crew{display:block;margin:0}.crew>div,.crew>:nth-child(n){margin-top:0}
+ .crew img{width:96%;margin:0 0 0 -8%}.crew>:nth-child(2) img{margin-left:16%}
+ .crew h3{font-size:25vw;margin-top:-.45em}.crew p{margin-top:12px}
+ .cta{padding:72px 20px 66vw}.cta h2{font-size:32vw}.cta .btn{width:100%;font-size:13.4vw;padding-inline:0}
+ .print{height:124vw;top:auto;bottom:-56vw;right:-4vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style></head><body>
+<nav><b>Stride</b><div><a href="#treatments">Treatments</a><a href="#prices">Prices</a><a href="#team">Team</a><a href="#contact">Contact</a></div></nav>
+<div class="hero"><span class="place">Physiotherapy in Bergen</span><h1><span>Get back </span><span>to running </span><span>without pain</span></h1><p>We treat runners and only runners. Your first visit lasts 60 minutes and includes a filmed running test on our treadmill.</p><div class="act"><a class="btn" href="#contact">Book a first visit</a><a class="more" href="#treatments">How it works</a></div>
+<img class="shoe" src="img/shoe.webp" width="1800" height="2400" alt="The sole of a running shoe, seen from behind the runner. The outer heel is worn through to orange foam."></div>
+<section id="treatments"><div class="dark"><h2>How it works</h2>
+<div class="reel"><img class="back" src="img/film-behind.webp" width="900" height="1500" alt="A runner filmed from behind, with white marker dots on the hips, knees and ankles."><picture><source media="(max-width:760px)" srcset="img/film-side-phone.webp"><img class="side" src="img/film-side.webp" width="2400" height="820" alt="The same runner filmed from the side: every moment of the last strides on one picture, the dots drawing the path of each joint."></picture></div>
+<div class="words"><div><h3>We film you running</h3><p>Ten minutes on the treadmill, filmed from the side and from behind.</p></div></div>
+<div class="look"><div><h3>We find the cause</h3><p>We go through the film with you, step by step, and test strength and movement.</p></div>
+<div class="frames"><img src="img/step-2.webp" width="760" height="1000" alt="Five frames of one step: the heel lands,"><img src="img/step-3.webp" width="760" height="1000" alt="the foot goes flat,"><img src="img/step-4.webp" width="760" height="1000" alt="the knee bends,"><img src="img/step-5.webp" width="760" height="1000" alt="the heel lifts,"><img src="img/step-6.webp" width="760" height="1000" alt="the foot pushes off."></div></div></div>
+<div class="plan"><img src="img/bands.webp" width="2000" height="1200" decoding="async" alt="Three elastic exercise bands standing on the floor."><div><h3>You get a plan</h3><p>A plan for the next six weeks, with three exercises, not thirty.</p></div></div></section>
+<section id="prices"><h2>Prices</h2><table><tr><td>First visit with running test, 60 minutes</td><td>1,250 kr</td></tr><tr><td>Follow-up, 30 minutes</td><td>720 kr</td></tr><tr><td>Running test only, 30 minutes</td><td>690 kr</td></tr></table></section>
+<section id="team"><h2>Team</h2><div class="crew"><div><img src="img/shoe-ingrid.webp" width="1050" height="1400" decoding="async" alt="A trail shoe from below, snow packed between the lugs."><h3>Ingrid Solheim</h3><p>Physiotherapist. Runs trails, badly in winter.</p></div><div><img src="img/shoe-jonas.webp" width="1050" height="1400" decoding="async" alt="A road shoe from below, worn smooth, with one crack across it."><h3>Jonas Vik</h3><p>Physiotherapist. Twelve marathons and one stress fracture.</p></div><div><img src="img/shoe-amina.webp" width="1050" height="1400" decoding="async" alt="A flat gym shoe from below."><h3>Amina Yusuf</h3><p>Strength coach. Makes the three exercises bearable.</p></div></div></section>
+<section id="contact" class="cta"><img class="print" src="img/print.webp" width="781" height="1522" decoding="async" alt=""><h2>Book a first visit</h2><p>Strandgaten 88, Bergen. Monday to Friday, 07:00 to 19:00.</p><p><a class="btn" href="tel:+4755500123">Call 55 50 01 23</a></p></section>
+<footer>Stride Physiotherapy, Bergen</footer></body></html>

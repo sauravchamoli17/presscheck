@@ -8,6 +8,7 @@ Say how the subject would speak in three adjectives, then pick a face you can de
 |---|---|
 | Loud, narrow | Anton, League Gothic, Big Shoulders Display (100–900), Sofia Sans Extra Condensed (1–1000), Saira Extra Condensed |
 | Loud, wide | Archivo `wdth 125` 800, Anybody `wdth 150` 900, Unbounded, Krona One, Dela Gothic One, Boldonse |
+| Easy to read for weak eyes | Atkinson Hyperlegible Next |
 | Calm, exact | Hanken Grotesk, Schibsted Grotesk, Host Grotesk, Familjen Grotesk, Onest, Archivo 400–500 |
 | Sharp, elegant | Bodoni Moda, Playfair (variable, `opsz`), Imbue, Italiana, Rozha One |
 | Bookish | Newsreader, EB Garamond, Libre Caslon Condensed, Libre Caslon Display, Young Serif, Gloock |
@@ -30,10 +31,10 @@ One display face and one text face, or one variable family at two extremes. A th
 
 ## Set it properly
 
-- Leading: display .82–.95, headings 1.05–1.15, body 1.5–1.6. Tracking: display −.02 to −.045em, small caps labels +.04 to +.08em, body 0.
+- Leading: display .82–.95, headings 1.05–1.15, body 1.5–1.6. A comma, g or y must not touch the line below: read every line pair at full size, and open the leading or change the break. Tracking: display −.02 to −.045em, heavy faces half of that, prices and other figures 0 to −.01em (£, 2, 4 and 0 run into each other first), small caps labels +.04 to +.08em, body 0.
 - Big type has side bearings: pull the first letter left (about −.05em) until its stem aligns with the small text below.
 - `text-wrap: balance` for headings, `pretty` for paragraphs. No single word on the last line. Lines of 45–75 characters.
-- Real quotes and apostrophes, `font-variant-numeric: tabular-nums` in tables and timers, hang the opening quote.
+- Real quotes and apostrophes (“ ” ’), also in a client's own text, `font-variant-numeric: tabular-nums` in tables and timers, hang the opening quote.
 - Sentence case for reading, caps for short display. No bold body, nothing under weight 400 below 20 px.
 - Kern display pairs by eye at full size: `AV`, `LT`, `To`, `11`.
 - Vary letters inside a word only if the change says something (a word that melts, stretches, floods). Draw it or use a variable axis per letter.

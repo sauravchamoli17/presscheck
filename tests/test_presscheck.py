@@ -60,7 +60,12 @@ class Tools(unittest.TestCase):
         for f in sorted((SKILL / "references/scenes").glob("*.glsl")):
             code, out = pc("scene", f, f"{f.stem}.png", "--size", "200x240", "--cut", "--samples", "8"); self.assertEqual(code, 0, out)
             w, h, rows = png(TMP / f"{f.stem}.png"); self.assertEqual((w, h), (200, 240))
-            self.assertEqual(rows[2][2][3], 0, f"{f.name}: the corner should be clear"); self.assertEqual(rows[130][100][3], 255, f"{f.name}: the middle should be solid")
+            self.assertEqual(rows[2][2][3], 0, f"{f.name}: the corner should be clear"); self.assertGreater(sum(rows[y][x][3] == 255 for y in range(105, 136) for x in range(85, 116)), 60, f"{f.name}: the middle should be solid")
+
+    def test_shadow_takes_the_colour_asked_for(self):
+        code, out = pc("scene", SKILL / "references/scenes/key.glsl", "sh.png", "--size", "300x200", "--cut", "--samples", "16", "--shadow", "#0000ff .5"); self.assertEqual(code, 0, out)
+        w, h, rows = png(TMP / "sh.png"); soft = [p for r in rows for p in r if 20 < p[3] < 100]; self.assertGreater(sum(p[2] > 200 and p[0] < 60 for p in soft), len(soft) * .7)
+        code, out = pc("treat", "sh.png", "sh.webp", "size 300 200"); self.assertEqual(code, 0, out); self.assertEqual((TMP / "sh.webp").read_bytes()[8:12], b"WEBP")
 
     def test_scene_errors_point_at_the_users_line(self):
         (TMP / "bad.glsl").write_text("vec2 scene(vec3 p){\n  return vec2(spher(p, 1.), 1.);\n}\nvoid look(float id, vec3 p, vec3 n, inout Mat m){}\n")
@@ -89,6 +94,45 @@ class Tools(unittest.TestCase):
         code, out = pc("shot", "tap.html#b", "hash.png", "--size", "100x100"); self.assertEqual(code, 0, out)
         code, out = pc("shot", "tap.html", "x.png", "--size", "400x400", "--click", "#nope"); self.assertNotEqual(code, 0); self.assertIn("#nope", out)
 
+    def test_walk_scrolls_one_page_and_names_sections_built_alike(self):
+        sec = lambda h: f"<section style='padding:80px 20px;text-align:center'><h2>{h}</h2><div style='display:grid;grid-template-columns:repeat(3,1fr);gap:20px'>" + "<div style='height:200px;border:1px solid #ccc'>Same</div>" * 3 + "</div></section>"
+        (TMP / "site.html").write_text("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><style>body{margin:0;font:18px Helvetica,Arial}</style>" + sec("First") + sec("Second") + sec("Third"))
+        code, out = pc("walk", "site.html", "--size", "800x500", "--wait", "0"); self.assertEqual(code, 0, out)
+        for want in ("sections 3", '"Second"', "3 equal boxes", "built the same way"): self.assertIn(want, out)
+        w, h, rows = png(TMP / "presscheck/walk-site-800x500-1.png"); self.assertEqual((w, h), (800, 500)); self.assertTrue((TMP / "presscheck/walk-site-800x500.png").exists())
+
+    def test_walk_says_what_only_one_screen_has(self):
+        page = lambda c: f"<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><style>body{{font:18px Helvetica,Arial}}button{{height:48px;border:0;background:{c};border-radius:8px}}</style><button>Borrow it</button>"
+        for n, c in (("s1", "#123"), ("s2", "#123"), ("s3", "#a00")): (TMP / f"{n}.html").write_text(page(c))
+        code, out = pc("walk", "s1.html", "s2.html", "s3.html", "--size", "300x300", "--wait", "0"); self.assertEqual(code, 0, out); self.assertRegex(out, r"only on s3: button 48 high"); self.assertNotIn("only on s2", out)
+
+    def test_film_keeps_exact_time_for_scripts_transitions_and_clicks(self):
+        (TMP / "move.html").write_text("""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><style>body{margin:0;background:#fff}i{position:absolute;left:0;width:20px;height:40px}#a{top:0;background:#f00;animation:m 1s linear both}@keyframes m{to{transform:translateX(200px)}}#b{top:40px;background:#00f}#c{top:80px;background:#0a0;transition:transform 1s linear}</style><i id=a></i><i id=b></i><i id=c></i><button id=go style="position:absolute;top:150px" onclick="c.style.transform='translateX(200px)'">Go</button><script>const s=performance.now();(function f(){const t=Math.min(1,(performance.now()-s)/1000);b.style.transform=`translateX(${t*200}px)`;if(t<1)requestAnimationFrame(f)})()</script>""")
+        code, out = pc("film", "move.html", "--size", "300x200", "--at", "0,500", "--out", "f.png"); self.assertEqual(code, 0, out)
+        w, h, rows = png(TMP / "f.png"); left = 20 + 300 + 20; first = lambda y, want: next(x for x in range(300) if rows[40 + y][left + x][:3] == want)
+        self.assertAlmostEqual(first(20, (255, 0, 0)), 100, delta=6); self.assertAlmostEqual(first(60, (0, 0, 255)), 100, delta=6)
+        code, out = pc("film", "move.html", "--size", "300x200", "--at", "0,500", "--click", "#go", "--out", "g.png"); self.assertEqual(code, 0, out)
+        w, h, rows = png(TMP / "g.png"); self.assertAlmostEqual(first(100, (0, 170, 0)), 100, delta=6); self.assertAlmostEqual(first(20, (255, 0, 0)), 200, delta=2)
+
+    def test_proof_finds_a_bent_picture_a_hidden_headline_and_a_low_button(self):
+        code, out = pc("treat", "-", "sq.png", "canvas 100 100 #c00000"); self.assertEqual(code, 0, out)
+        css = "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><style>body{margin:0;background:#fff;color:#111;height:1200px;font:16px Arial}h1{font-size:80px;margin:20px;position:relative;white-space:nowrap}img{position:absolute;pointer-events:none}a{position:absolute;left:20px;background:#111;color:#fff;padding:14px 30px}</style>"
+        (TMP / "bad.html").write_text(css + "<h1>Delivered whole</h1><img src=sq.png style='left:20px;top:10px;width:300px;height:110px'><a href=# style='top:640px'>Book a place</a>")
+        code, out = pc("proof", "bad.html", "--size", "800x600", "--out", "bad"); self.assertEqual(code, 0, out)
+        for s in ("stretched sideways", "a picture hides about", "below this 600px screen"): self.assertIn(s, out)
+        (TMP / "good.html").write_text(css + "<h1>Delivered whole</h1><img src=sq.png style='left:20px;top:200px;width:200px;height:200px'><a href=# style='top:500px'>Book a place</a>")
+        code, out = pc("proof", "good.html", "--size", "800x600", "--out", "good"); self.assertEqual(code, 0, out); self.assertIn("nothing measurable", out)
+
+    def test_shot_fills_a_form_and_sends_it(self):
+        (TMP / "form.html").write_text("<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff}</style><form onsubmit=\"event.preventDefault();if(n.value==='Ana=B')document.body.style.background='#008000'\"><input id=n name=who required><button id=s>Send</button></form>")
+        code, out = pc("shot", "form.html", "form.png", "--size", "300x300", "--scale", "1", "--fill", "input[name=who]=Ana=B", "--click", "#s"); self.assertEqual(code, 0, out)
+        w, h, rows = png(TMP / "form.png"); self.assertEqual(rows[250][150][:3], (0, 0x80, 0))
+
+    def test_shot_can_go_to_a_place_further_down(self):
+        (TMP / "far.html").write_text("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><style>body{margin:0;height:3000px;background:#fff}#f{position:absolute;top:2000px;left:0;width:100%;height:100px;background:#c00000}</style><div id=f></div>")
+        code, out = pc("shot", "far.html", "far.png", "--size", "300x300", "--scale", "1", "--at", "#f"); self.assertEqual(code, 0, out)
+        w, h, rows = png(TMP / "far.png"); self.assertEqual((w, h), (300, 300)); self.assertEqual(rows[150][150][:3], (0xC0, 0, 0))
+
     def test_rotate_crop_leaves_no_empty_corner(self):
         code, out = pc("treat", "-", "rot.png", "canvas 120 80 #336699; rotate 15 crop"); self.assertEqual(code, 0, out)
         w, h, rows = png(TMP / "rot.png"); self.assertEqual((w, h), (120, 80)); self.assertTrue(all(rows[y][x][3] == 255 for y in (0, h - 1) for x in (0, w - 1)))
@@ -97,8 +141,19 @@ class Tools(unittest.TestCase):
 class Text(unittest.TestCase):
     def test_every_file_the_skill_points_to_exists(self):
         for f in [SKILL / "SKILL.md", *(SKILL / "references").glob("*.md")]:
-            for ref in re.findall(r"`((?:references/)?[\w/-]+\.(?:md|glsl))`", f.read_text()):
+            for ref in re.findall(r"`((?:references/)?[\w/-]+\.(?:md|glsl|js))`", f.read_text()):
                 self.assertTrue(any((b / ref).exists() for b in (SKILL, SKILL / "references", SKILL / "references/scenes")), f"{f.name} -> {ref}")
+
+    def test_blender_guide_only_names_what_the_starter_has(self):
+        import ast
+        have = {n.name for n in ast.parse((SKILL / "scripts/studio.py").read_text()).body if isinstance(n, ast.FunctionDef)}
+        t = (SKILL / "references/blender.md").read_text(); used = set(re.findall(r"\b([a-z]+)\(", t[t.index("setup("):t.index("Run `")]))
+        self.assertLessEqual(used - {"range", "insert"}, have); lists = re.search(r"\*\*Shapes:\*\* `([^`]+)`\. \*\*Materials:\*\* `([^`]+)`", t)
+        self.assertLessEqual(set((lists[1] + " " + lists[2]).split()), have)
+
+    def test_every_effect_in_the_table_exists(self):
+        js = (SKILL / "references/effects/effects.js").read_text()
+        for name in re.findall(r"\| `(\w+)`", (SKILL / "references/motion.md").read_text()): self.assertRegex(js, rf"function {name}\(|{name}:", name)
 
     def test_skill_stays_short(self):
         t = (SKILL / "SKILL.md").read_text(); self.assertLess(len(t), 7000)

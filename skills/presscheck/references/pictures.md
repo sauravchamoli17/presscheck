@@ -36,9 +36,9 @@ Cut a subject out with `key` when it stands on a plain ground; otherwise draw a 
 
 `PC scene thing.glsl out.png --size 1400x1400 --cut --behind '#E9B7A8'`
 
-If Blender is installed (`command -v blender`, or `/Applications/Blender.app` on a Mac) and the picture needs sand, crumbs, cloth, or modelled lettering, script that instead (`blender -b --factory-startup -P thing.py`); the advice under "Make it look real" is the same. Draft at 25% and 32 samples; fur and pale grains render darker than their colour; use 512 px tiles from the start, and retry a render that runs out of graphics memory, or render on the processor (slower, but it finishes). Repair a small fault by rendering only that region again. On a coloured page render the shadow apart (shadow catcher, transparent film) and tint it with the page's colour, or it goes muddy; fade it to nothing before the picture's edge, or the page shows a rectangle.
+If Blender is installed, the tested starter in `blender.md` gives wood, cloth, sand, modelled letters and whole families of objects; prefer it for a site with several pictures. The advice under "Make it look real" holds for both.
 
-You write the shapes and materials, it traces real light: soft shadows, glass, metal, glaze. Start from a file in `references/scenes/` (`pear.glsl` for organic things and skin, `bottle.glsl` for glass and liquid, `vase.glsl` for turned, fluted and glazed things) and change it.
+You write the shapes and materials, it traces real light: soft shadows, glass, metal, glaze. Start from a file in `references/scenes/` (`pear.glsl` for organic things and skin, `bottle.glsl` for glass and liquid, `vase.glsl` for turned, fluted and glazed things, `key.glsl` for metal and for things lying flat, seen from above) and change it.
 
 ```glsl
 vec2 scene(vec3 p){ … return vec2(distance, id); }        // id 0 = invisible floor that only catches the shadow
@@ -50,7 +50,7 @@ vec3 studio(vec3 d){ … }                                  // optional: the lig
 Helpers: `sphere(p,r)` `box(p,half,round)` `torus(p,R,r)` `cyl(p,r,halfHeight,round)` `capsule(p,a,b,r)` `cone(p,r1,r2,halfHeight)`; `join(a,b)` puts two things together, `smin/smax(a,b,k)` melt or cut softly; `rot(a)` for `p.xz *= rot(.4)`; `ringOf(p,n)` repeats round the y axis; `noise(p)` `fbm(p)`; `hex(0xRRGGBB)`. y is up, 1 unit is about a hand; the default camera sits 6 away. Move a part with `p - vec3(x,y,z)`.
 
 **Make it look real**
-- Work with `--draft` until silhouette, framing and light are right, then run once at full size: 20–60 s for a plain object at 1400 px, several minutes for glass or 2000 px (background, one at a time).
+- Work with `--draft` until silhouette, framing and light are right, then run once at full size: 20–60 s for a plain object at 1400 px, several minutes for glass, polished metal or 2000 px (background, one at a time).
 - Real things have thickness, a small rounding on each edge, seams, and slight unevenness (`+ .01*fbm(p*3.)`). Copy proportions from the true object; list its parts first.
 - Colour varies: mix two close colours with `fbm`, add specks, wear at the edges. Nothing real is one flat value.
 - Multiply distances by .5–.9 when bending, twisting or adding ridges, or holes appear.
@@ -58,6 +58,7 @@ Helpers: `sphere(p,r)` `box(p,half,round)` `torus(p,R,r)` `cyl(p,r,halfHeight,ro
 - Low camera (`from.y` .3–.8) and a long lens (`fov` 20–30, far away) look like product photography; high and close looks like a toy.
 - Fine repeating relief (ridges, weave) turns to moiré when shown small: make it coarser than 4 px on the sheet, or leave it out.
 - Glass: keep whatever is inside clear of the wall, and render with a neutral `--behind`.
+- Chrome and polished metal mirror `--behind`, so with the page's own colour their edges vanish into it. Give a much darker neutral one together with `--cut`.
 - Words on an object: set them in HTML over the render with `transform` and `mix-blend-mode: multiply`, or avoid the need.
 - Look at the finished render in close-ups before you place it: contact points, rims, where two parts meet, where liquid meets its vessel. Render the phone crop again if its framing differs, and inspect that one too.
 - Three to seven parts are enough. Put the effort in one hero object and repeat it if you need many.
@@ -73,9 +74,10 @@ Helpers: `sphere(p,r)` `box(p,half,round)` `torus(p,R,r)` `cyl(p,r,halfHeight,ro
 </div>
 ```
 
-- `--cut` keeps the shadow, so it falls on the word behind it as well. Place the object where a word stays readable with a part covered: middles of letters, not their left edges.
+- `--cut` keeps the shadow, so it falls on the word behind it as well. On a coloured page give it a deep shade of that colour: `--shadow '#1d3a34 .8'`. It only knows a floor, y up: for something hanging on a wall, lay it on the floor and shoot from straight above. Place the object where a word stays readable with a part covered: middles of letters, not their left edges.
 - Render at 1.5–2 times the size you show. Crop with the sheet's edge, not with a frame.
 - Grade the whole sheet together at the end: one grain layer over picture and ground, not over small type.
 - Words that stand on something in the picture (a shelf, a step, a wall): use a level camera facing it squarely and a round scale, such as 1 unit = 100 px, so positions in the scene are positions in CSS.
 - Every word stays clear of busy detail. If the object needs the space where the small print sits, move the object, not the contrast.
-- Several objects: render them in one scene, so light and shadows agree.
+- Several objects: one scene, or one file each with the same `camera()` and `studio()` copied over, so light and shadows agree.
+- For a real site finish with `PC treat thing.png thing.webp "size 1400 1400"`: a tenth of the weight, transparency kept.

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kvist | Wooden saunas built by hand in Umeå</title>
+<meta name="description" content="Wooden saunas for 2, 4 or 6 people, built by hand in Umeå. Delivered assembled in 8 weeks to Sweden, Norway and Finland. From €6,900, with a 5 year guarantee.">
+<meta name="theme-color" content="#eec6be">
+<link rel="icon" href="img/twig-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/sauna.webp" fetchpriority="high">
+<style>
+:root{
+  --ink:#14271f; --sky-hi:#e9b9b3; --sky:#f3d3c9; --snow:#dbd8df; --leaf:#0f7a42; --leaf-dk:#0b5f33;
+  --night:#0f211a; --night-hi:#1c3d31; --straw:#f3e2c4; --brand:#2c1608;
+  --edge:clamp(20px,4vw,64px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 "Familjen Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--snow);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.dusk{overflow-x:clip}
+img{display:block;max-width:none}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.07em}
+h1,h2{font-weight:700;letter-spacing:-.04em;line-height:.9;text-wrap:balance}
+h2{font-size:clamp(46px,7.6vw,124px)}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:12px 18px;z-index:20}.skip:focus{left:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border:0;border-radius:4px;background:var(--leaf);color:#fff;font:600 20px/1.1 "Familjen Grotesk",sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,transform .12s}
+.btn:active{transform:scale(.97)}
+@media (hover:hover){.btn:hover{background:var(--leaf-dk)}a:hover{text-decoration-thickness:.14em}}
+
+/* ---------- first screen: the sauna on its way down ---------- */
+.hero{--m:min(13.6vw,22.2svh);--base:11svh;--cx:71.7%;position:relative;height:100svh;min-height:640px;overflow-x:clip;z-index:1;background:linear-gradient(in oklab,var(--sky-hi),var(--sky) 52%,#f8e3d8 64%,var(--snow) 64.1%)}
+.hero nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:44px;padding:18px var(--edge)}
+.hero nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+.hero nav .name{font-size:30px;font-weight:700;letter-spacing:-.04em}
+.hero nav ul{display:flex;gap:34px;list-style:none;padding:0}
+.land{position:absolute;left:50%;width:max(118vw,1100px);height:auto;transform:translateX(-50%);bottom:calc(var(--base) + 1.25*var(--m) - .497*max(118vw,1100px)*1300/2880);-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent);opacity:.94}
+.hero h1{position:absolute;z-index:1;left:calc(var(--edge) - .05em);top:clamp(74px,10.5svh,110px);font-size:min(18.7vw,31.5svh);line-height:.81}
+.hero h1 span{display:block}
+.lift{position:absolute;left:var(--cx);bottom:var(--base);width:0;height:0;z-index:2}
+.lift img{position:absolute;height:auto}
+.lift .shade{width:calc(10*var(--m));left:calc(-3.2*var(--m));bottom:calc(-1.6*var(--m))}
+.lift .hang{position:absolute;left:0;bottom:0;transform-origin:0 calc(-7.6*var(--m));will-change:transform}
+.lift .hang img{width:calc(4.2*var(--m));left:calc(-2.1*var(--m));bottom:calc(-.2*var(--m))}
+.say{position:absolute;z-index:3;left:var(--edge);bottom:clamp(28px,5svh,56px);width:min(37vw,500px)}
+.say p{font-size:clamp(18px,1.55vw,23px);line-height:1.38;font-weight:500}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:22px}
+.act .alt{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+.hero::before{content:"";-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent);position:absolute;inset:0;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .2 .9 0 0 0 -.1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- three models: count the towels ---------- */
+.models{position:relative;background:linear-gradient(in oklab,var(--snow),var(--sky) 300px,var(--sky) 62%,var(--snow) 72%);padding-top:clamp(90px,11vw,170px)}
+.models header{padding:0 var(--edge);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 60px}
+.models header p{font-size:clamp(20px,1.9vw,27px);line-height:1.35;max-width:21em}
+.row{position:relative;margin-top:clamp(10px,2vw,30px)}
+.row>img{width:100%;height:auto;-webkit-mask:linear-gradient(transparent,#000 3%,#000 84%,transparent);mask:linear-gradient(transparent,#000 3%,#000 84%,transparent)}
+.fits{display:grid;grid-template-columns:24.2vw 32.2vw 1fr;padding-left:5.5vw;margin-top:-6.2vw;position:relative}
+.fits article>img{display:none}
+.fits h3{font-size:clamp(22px,2vw,30px);font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.fits .price{font-weight:700;letter-spacing:-.045em;line-height:1;margin:.04em 0 .06em -.03em;font-variant-numeric:tabular-nums}
+.fits article:nth-child(1) .price{font-size:5.2vw}.fits article:nth-child(2) .price{font-size:6.9vw}.fits article:nth-child(3) .price{font-size:8.1vw}
+.fits .price,.fits h3,.fits a{display:block}
+.fits article{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+.fits a{min-height:44px;padding:9px 0;font-weight:600}
+.note{padding:clamp(28px,3vw,44px) var(--edge) 0 5.5vw;max-width:60em;font-size:16px;color:#37463f}
+
+/* ---------- eight boards, eight weeks ---------- */
+.weeks{padding-top:clamp(110px,13vw,200px)}
+.weeks header{padding:0 var(--edge) clamp(34px,4vw,60px);display:grid;grid-template-columns:1fr auto;gap:24px 60px;align-items:end}
+.when label{display:block;font-weight:600;margin-bottom:6px}
+.when input{height:56px;padding:0 14px;border:2px solid var(--ink);border-radius:4px;background:transparent;font:600 20px "Familjen Grotesk",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.boards{list-style:none;padding:0;background:#c99862 url(img/boards.webp) 0 0/100% 100%;aspect-ratio:2880/1800;display:grid;grid-template-rows:repeat(8,1fr);color:var(--brand)}
+.boards li{display:grid;grid-template-columns:8.4vw 25vw 1fr;align-items:center;padding:0 var(--edge);font-size:clamp(18px,2vw,30px);font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.boards b{font-size:clamp(40px,5.6vw,92px);letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.boards strong{font-weight:700}
+.boards li:last-child strong{font-size:clamp(24px,3.1vw,52px);letter-spacing:-.035em;line-height:.95}
+
+/* ---------- five rings, five years ---------- */
+.rings{position:relative;z-index:1;min-height:clamp(620px,66vw,1060px);padding:clamp(110px,14vw,220px) var(--edge) 100px;background:var(--snow);overflow-x:clip}
+.rings .txt{position:relative;z-index:2;width:min(46vw,680px)}
+.rings p{font-size:clamp(20px,1.9vw,27px);line-height:1.42;margin-top:1.3em;max-width:24em}
+.disc{position:absolute;width:72vw;max-width:1220px;aspect-ratio:1;right:max(-19vw,-330px);top:-5vw;filter:drop-shadow(18px 26px 26px rgb(60 38 48/.34))}
+.disc img{width:100%;height:100%}
+.disc span{position:absolute;top:50.6%;transform:translate(-50%,-50%);font-size:clamp(18px,2.5vw,42px);font-weight:700;color:var(--brand);letter-spacing:-.03em;line-height:1}
+
+/* ---------- Saturdays ---------- */
+.visit{position:relative;overflow-x:clip;background:linear-gradient(in oklab,var(--snow),var(--sky) 60%);padding:clamp(60px,8vw,130px) 0 clamp(80px,9vw,150px)}
+.visit h2{font-size:21.5vw;line-height:.8;letter-spacing:-.055em;padding-left:calc(var(--edge) - .06em);white-space:nowrap}
+.curls{position:relative;z-index:2;width:100vw;height:auto;margin:-16.4vw 0 -10vw;pointer-events:none}
+.visit .in{position:relative;z-index:3;display:grid;grid-template-columns:auto 1fr;gap:30px 7vw;align-items:start;padding:0 var(--edge)}
+.visit .in .hours{white-space:nowrap;font-size:clamp(40px,5.8vw,96px);font-weight:700;letter-spacing:-.045em;line-height:.95}
+.visit .in p{font-size:clamp(20px,1.7vw,24px);line-height:1.42;max-width:27em}
+.dates{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.dates button{min-height:56px;padding:0 20px;border:2px solid var(--ink);border-radius:4px;background:none;color:var(--ink);font:600 19px "Familjen Grotesk",sans-serif;cursor:pointer;transition:background .15s,color .15s}
+@media (hover:hover){.dates button:hover{background:var(--ink);color:#fff}}
+
+/* ---------- evening: the form, and the sauna landed ---------- */
+.dusk{color:var(--straw);background:linear-gradient(in oklab,var(--sky),#d7a9a9 110px,#a08090 225px,#5f6470 345px,#293b3a 480px,var(--night) 640px);padding:460px 0 0;--leaf:#8fd6a4}
+.ask{padding:0 var(--edge);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:50px 8vw}
+.ask h2{position:sticky;top:60px;align-self:start;font-size:clamp(46px,6.4vw,104px)}
+fieldset{border:0;padding:0;min-width:0}
+legend,.f label{font-weight:600;font-size:17px;margin-bottom:8px;padding:0;display:block}
+form{display:grid;gap:28px}
+.pick{display:flex;flex-wrap:wrap;gap:10px}
+.pick label{position:relative;flex:1 1 0;min-width:max-content;cursor:pointer}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.pick span{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 18px;border:2px solid rgb(243 226 196/.42);border-radius:4px;font-weight:600;line-height:1.2;transition:background .15s,color .15s}
+.pick small{font-size:16px;font-weight:400}
+.pick input:checked+span{background:var(--straw);border-color:var(--straw);color:var(--night)}
+.pick input:focus-visible+span{outline:3px solid var(--leaf);outline-offset:3px}
+.mode span{font-size:22px;min-height:64px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
+.f input,.f select,.f textarea{width:100%;min-height:56px;padding:12px 14px;border:2px solid rgb(243 226 196/.42);border-radius:4px;background:#0b1913;color:var(--straw);font:400 18px/1.4 "Familjen Grotesk",sans-serif;color-scheme:dark}
+.f textarea{min-height:104px;resize:vertical}
+.f [aria-invalid=true]{border-color:#ffb29b}
+.err{color:#ffb29b;font-size:16px;margin-top:6px}.err:empty{display:none}
+.dusk .btn{background:#8fd6a4;color:#0b1913;justify-self:start}
+@media (hover:hover){.dusk .btn:hover{background:#a9e6bb}}
+[hidden]{display:none!important}
+.done{border:2px solid var(--straw);border-radius:4px;padding:28px}
+.done h3{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+.back{min-height:60px;padding:0 20px;border:0;background:none;color:var(--straw);font:600 20px "Familjen Grotesk",sans-serif;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.done pre{font:400 18px/1.5 "Familjen Grotesk",sans-serif;white-space:pre-wrap;margin:14px 0 20px}
+footer{position:relative;margin-top:clamp(60px,8vw,130px);overflow:hidden;background:linear-gradient(in oklab,var(--night),var(--night-hi) 46%,#16382e 60%)}
+.word{font-size:40vw;font-weight:700;letter-spacing:-.06em;line-height:.74;text-align:center;color:#6fa287;padding-top:.02em;user-select:none}
+.home{position:relative;width:100%;aspect-ratio:2880/1500;margin-top:-17vw}
+.home img{width:100%;height:100%}
+.home canvas{position:absolute;left:69%;top:-22%;width:28%;height:50%;pointer-events:none}
+.foot{position:absolute;left:var(--edge);bottom:clamp(24px,3.4vw,54px);z-index:3;font-size:18px;line-height:1.5}
+.foot ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0 26px;margin-top:8px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+/* ---------- phone: cropped tall, one idea a screen ---------- */
+@media (max-width:760px){
+  body{font-size:17px}
+  .hero{--m:min(26.5vw,14.4svh);--base:max(272px,32.6svh);--cx:53%;min-height:660px;background:linear-gradient(in oklab,var(--sky-hi),var(--sky) 40%,#f8e3d8 52%,var(--snow) 52.1%)}
+  .hero nav{padding:8px var(--edge);justify-content:space-between}.lift .shade{opacity:.4}.hero nav ul{gap:22px}.hero nav .opt{display:none}
+  .land{width:1100px}
+  .hero h1{font-size:min(22.4vw,13.4svh);top:66px;line-height:.82}
+  .say{right:var(--edge);width:auto;bottom:max(12px,env(safe-area-inset-bottom))}
+  .say p{font-size:17.5px;line-height:1.34}
+  .act{margin-top:14px;gap:4px}.act .btn{width:100%}.act .alt{width:100%;justify-content:center}
+  .models header{display:block}.models header p{margin-top:16px}
+  .models{background:linear-gradient(in oklab,var(--snow),var(--sky) 220px,var(--sky) 90%,var(--snow))}
+  .row>img{display:none}
+  .fits{display:block;padding:0;margin:0}
+  .fits article{padding:0 var(--edge);margin-top:34px;display:block}
+  .fits article>img{display:block;width:100vw;height:auto;margin:0 calc(-1*var(--edge));-webkit-mask:linear-gradient(transparent,#000 3%,#000 88%,transparent);mask:linear-gradient(transparent,#000 3%,#000 88%,transparent)}
+  .fits article .t{margin-top:-8vw;position:relative}
+  .fits article .price{font-size:21vw!important}
+  .note{padding-left:var(--edge)}
+  .weeks header{grid-template-columns:1fr}
+  .boards{aspect-ratio:auto;height:680px;background-size:auto 100%;background-position:18% 0}
+  .boards li{grid-template-columns:50px 1fr}
+  .boards li:first-child,.boards li:last-child{grid-template-columns:50px 1fr;align-content:center}
+  .boards li b{grid-row:1/3}.boards li:nth-child(n+2):nth-child(-n+7) b{grid-row:1}.boards li strong{grid-column:2;font-size:18px}.boards li:last-child strong{font-size:21px;letter-spacing:-.02em;line-height:1.05}
+  .rings{min-height:0;padding-top:64px;padding-bottom:0}.rings .txt{width:auto}
+  .disc{position:relative;width:132vw;right:auto;top:auto;margin:0 0 0 6vw}
+  .disc span{font-size:21px}
+  .visit{padding-top:90px}
+  .curls{width:150vw;margin:-17vw 0 -4vw -22vw}
+  .visit .in{grid-template-columns:1fr}
+  .visit .in .hours{font-size:17vw}
+  .dates{display:grid;grid-template-columns:1fr 1fr}.dates button{padding:0 8px}
+  .dusk{padding-top:330px;background:linear-gradient(in oklab,var(--sky),#d7a9a9 75px,#a08090 150px,#5f6470 235px,#293b3a 330px,var(--night) 440px)}
+  .ask{grid-template-columns:1fr}.ask h2{position:static}.two{grid-template-columns:1fr}
+  .dusk .btn{width:100%}
+  .models-pick label{flex-basis:100%}.models-pick span{flex-direction:row;justify-content:space-between;align-items:center}
+  .word{font-size:46vw}
+  .home{width:236vw;margin-left:-136vw;margin-top:-22vw}
+  .foot{position:relative;left:auto;bottom:auto;padding:26px var(--edge) 34px;background:#17382e}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#models">Skip to the saunas</a>
+
+<section class="hero" id="top" aria-label="Kvist">
+  <nav aria-label="Main">
+    <a class="name" href="#top">Kvist</a>
+    <ul><li><a href="#models">Saunas</a></li><li class="opt"><a href="#weeks">Delivery</a></li><li><a href="#visit">Visit</a></li></ul>
+  </nav>
+  <img class="land" src="img/land.webp" width="2880" height="1300" alt="">
+  <h1><span>Delivered</span> <span>whole</span></h1>
+  <div class="lift" id="lift">
+    <img class="shade" src="img/shade.webp" width="2000" height="440" alt="">
+    <div class="hang" id="hang"><img src="img/sauna.webp" width="1764" height="2856" alt="A finished wooden sauna with a glass front hangs in green lifting straps, just above the snow."></div>
+  </div>
+  <div class="say">
+    <p>Wooden saunas for 2, 4 or 6 people, built by hand in Umeå. Delivered assembled in 8 weeks to Sweden, Norway and Finland. From €6,900.</p>
+    <div class="act"><a class="btn" href="#ask" data-mode="quote">Ask for a quote</a><a class="alt" href="#visit">Visit the workshop</a></div>
+  </div>
+</section>
+
+<main>
+<section class="models" id="models">
+  <header>
+    <h2>Count the towels</h2>
+    <p>Three saunas, with one towel on the bench for each person who fits.</p>
+  </header>
+  <div class="row"><img src="img/models.webp" width="3744" height="1656" loading="lazy" alt="Three wooden saunas side by side in the snow. The first has 2 towels on the bench, the second 4, the third 6."></div>
+  <div class="fits">
+    <article><img src="img/m2.webp" width="1044" height="1512" loading="lazy" alt="Sauna with 2 towels on the bench"><div class="t"><h3>For 2 people</h3><p class="price">€6,900</p><a href="#ask" data-mode="quote" data-model="2">Ask about the 2</a></div></article>
+    <article><img src="img/m4.webp" width="1224" height="1512" loading="lazy" alt="Sauna with 4 towels on the bench"><div class="t"><h3>For 4 people</h3><p class="price">€9,400</p><a href="#ask" data-mode="quote" data-model="4">Ask about the 4</a></div></article>
+    <article><img src="img/m6.webp" width="1404" height="1512" loading="lazy" alt="Sauna with 6 towels on the bench"><div class="t"><h3>For 6 people</h3><p class="price">€12,800</p><a href="#ask" data-mode="quote" data-model="6">Ask about the 6</a></div></article>
+  </div>
+  <p class="note">The pictures on this page are drawings, not photographs. Details can differ from the sauna we build for you.</p>
+</section>
+
+<section class="weeks" id="weeks">
+  <header>
+    <h2>Eight boards, eight weeks</h2>
+    <div class="when"><label for="order">If you order on</label><input type="date" id="order"></div>
+  </header>
+  <ol class="boards" id="boards" aria-live="polite">
+    <li><b>1</b><span></span><strong>You order</strong></li><li><b>2</b><span></span></li><li><b>3</b><span></span></li><li><b>4</b><span></span></li><li><b>5</b><span></span></li><li><b>6</b><span></span></li><li><b>7</b><span></span></li>
+    <li><b>8</b><span></span><strong id="arrive">Arrives assembled</strong></li>
+  </ol>
+</section>
+
+<section class="rings" id="guarantee">
+  <div class="disc"><img src="img/twig.webp" width="1800" height="1800" loading="lazy" alt="The cut end of a twig with five growth rings, numbered 1 to 5."><span style="left:45%">1</span><span style="left:36.1%">2</span><span style="left:28.1%">3</span><span style="left:20.4%">4</span><span style="left:13.4%">5</span></div>
+  <div class="txt">
+    <h2>Five rings, five years</h2>
+    <p>Kvist is Swedish for twig. A twig grows one ring a year, so this one is five years old. Your sauna is guaranteed for just as long.</p>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <h2>Saturdays</h2>
+  <img class="curls" src="img/curls.webp" width="2200" height="1500" loading="lazy" alt="Curled wood shavings">
+  <div class="in">
+    <p class="hours">10:00 to<br>14:00</p>
+    <div><p>The workshop in Umeå is open to visitors. Step over the shavings, see how a sauna goes together and ask the people who build them.</p>
+    <div class="dates" id="dates" role="group" aria-label="Book a visit on a coming Saturday"></div></div>
+  </div>
+</section>
+</main>
+
+<div class="dusk">
+  <section class="ask" id="ask" aria-labelledby="askh">
+    <h2 id="askh">Ask for a quote or book a visit</h2>
+    <div>
+    <!-- Put the address that receives the form in data-endpoint. While it is empty nothing is sent, and the page says so. -->
+    <form id="form" novalidate data-endpoint="">
+      <fieldset><legend>I would like</legend><div class="pick mode">
+        <label><input type="radio" name="mode" value="quote" checked><span>A quote</span></label>
+        <label><input type="radio" name="mode" value="visit"><span>A visit</span></label></div></fieldset>
+      <fieldset data-for="quote"><legend>Sauna</legend><div class="pick models-pick">
+        <label><input type="radio" name="model" value="2"><span>For 2 <small>€6,900</small></span></label>
+        <label><input type="radio" name="model" value="4" checked><span>For 4 <small>€9,400</small></span></label>
+        <label><input type="radio" name="model" value="6"><span>For 6 <small>€12,800</small></span></label></div></fieldset>
+      <fieldset data-for="quote"><legend>Deliver to</legend><div class="pick">
+        <label><input type="radio" name="country" value="Sweden" checked><span>Sweden</span></label>
+        <label><input type="radio" name="country" value="Norway"><span>Norway</span></label>
+        <label><input type="radio" name="country" value="Finland"><span>Finland</span></label></div></fieldset>
+      <div class="two" data-for="visit" hidden>
+        <div class="f"><label for="day">Saturday</label><select id="day" name="day"></select></div>
+        <div class="f"><label for="time">Arriving at</label><select id="time" name="time"><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option></select></div>
+      </div>
+      <div class="two">
+        <div class="f"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
+        <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email" role="alert"></p></div>
+      </div>
+      <div class="f"><label for="msg">Anything we should know (optional)</label><textarea id="msg" name="message"></textarea></div>
+      <button class="btn" id="send">Ask for a quote</button>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><h3></h3><p></p><pre></pre><button class="btn" type="button" id="copy">Copy the text</button> <button class="back" type="button" id="back">Change it</button></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="word" aria-hidden="true">Kvist</div>
+    <div class="home"><img src="img/night.webp" width="2880" height="1500" loading="lazy" alt="The same sauna at night, standing in the snow with its light on."><canvas id="smoke" aria-hidden="true"></canvas></div>
+    <div class="foot"><p>Kvist, sauna workshop in Umeå, Sweden<br>Open to visitors on Saturdays, 10:00 to 14:00</p>
+    <ul><li><a href="#models">Saunas</a></li><li><a href="#weeks">Delivery</a></li><li><a href="#guarantee">Guarantee</a></li><li><a href="#ask" data-mode="quote">Ask for a quote</a></li></ul></div>
+  </footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DAY=864e5, day=(d,o)=>d.toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'long',...o});
+const now=(()=>{const [y,m,d]=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Stockholm'}).format(new Date()).split('-').map(Number);return new Date(Date.UTC(y,m-1,d))})();
+
+/* eight weeks, counted from the order */
+const order=$('#order'); order.value=order.min=now.toISOString().slice(0,10);
+function weeks(){ const s=order.valueAsDate||now; $$('#boards li').forEach((li,i)=>li.children[1].textContent='Week of '+day(new Date(+s+i*7*DAY)));
+  $('#arrive').textContent='Arrives assembled around '+day(new Date(+s+56*DAY)); }
+order.addEventListener('change',weeks); weeks();
+
+/* the coming Saturdays; today counts until the doors close */
+const hour=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Stockholm',hour:'2-digit',hour12:false}).format(new Date());
+let gap=(6-now.getUTCDay()+7)%7; if(gap===0&&hour>=13) gap=7;
+const sats=Array.from({length:8},(_,i)=>new Date(+now+(gap+i*7)*DAY));
+$('#day').innerHTML=sats.map(d=>`<option value="${d.toISOString().slice(0,10)}">${day(d)}</option>`).join('');
+$('#dates').innerHTML=sats.slice(0,4).map((d,i)=>`<button type="button" data-i="${i}">${day(d)}</button>`).join('');
+
+/* one form, two questions */
+const form=$('#form'), get=n=>form.elements[n].value;
+function mode(m){ if(m) form.elements.mode.value=m; m=get('mode'); $$('[data-for]').forEach(e=>e.hidden=e.dataset.for!==m);
+  $('#send').textContent=m==='quote'?`Ask for a quote for ${get('model')} people`:`Book ${$('#day').selectedOptions[0].text}, ${get('time')}`; }
+form.addEventListener('change',()=>mode()); mode();
+const reopen=()=>{form.hidden=false;$('#done').hidden=true};
+$$('[data-mode]').forEach(a=>a.addEventListener('click',()=>{reopen(); if(a.dataset.model) form.elements.model.value=a.dataset.model; mode(a.dataset.mode)}));
+$('#dates').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; reopen(); $('#day').selectedIndex=b.dataset.i; mode('visit'); $('#ask').scrollIntoView({behavior:calm?'auto':'smooth'}); $('#name').focus({preventScroll:true});});
+const check=el=>{ const bad=el.validity.valueMissing?(el.name==='name'?'Please write your name.':'Please write your email address.'):!el.validity.valid?'This email address looks incomplete.':''; $('#e-'+el.name).textContent=bad; el.setAttribute('aria-invalid',!!bad); return !bad; };
+['name','email'].forEach(n=>{const el=form.elements[n]; el.addEventListener('blur',()=>{if(el.value)check(el)}); el.addEventListener('input',()=>{if(el.getAttribute('aria-invalid')==='true')check(el)})});
+form.addEventListener('submit',async e=>{ e.preventDefault(); const bad=['name','email'].map(n=>form.elements[n]).filter(x=>!check(x)); if(bad[0]) return bad[0].focus();
+  const q=get('mode')==='quote', text=(q?`Quote for the sauna for ${get('model')} people, delivered to ${get('country')}.`:`Visit to the workshop on Saturday ${$('#day').selectedOptions[0].text}, arriving at ${get('time')}.`)+`\n${get('name')}, ${get('email')}`+(get('message')?`\n\n${get('message')}`:'');
+  const url=form.dataset.endpoint, box=$('#done'); let sent=false;
+  if(url){ try{ sent=(await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))})).ok }catch{} }
+  box.querySelector('h3').textContent=sent?'Your request is on its way':'Not sent';
+  box.querySelector('p').textContent=sent?'We received this:':url?'Something went wrong on the way. Your text is safe here, please copy it and try again.':'This page is a preview and its form has no inbox yet. This is the request it would send:';
+  box.querySelector('pre').textContent=text; form.hidden=true; box.hidden=false; box.focus(); });
+$('#copy').addEventListener('click',async e=>{ try{ await navigator.clipboard.writeText($('#done pre').textContent); e.target.textContent='Copied' }catch{ getSelection().selectAllChildren($('#done pre')) } });
+
+$('#back').addEventListener('click',()=>{reopen(); $('#name').focus()});
+
+/* scrolling pays out the straps: the sauna comes down onto its shadow */
+const hang=$('#hang'), hero=$('.hero'); let seen=true, t0=performance.now();
+function drop(t){ if(!seen) return; const m=$('.shade').offsetWidth/10, p=Math.min(1,Math.max(0,scrollY/(innerHeight*.42))), s=p*p*(3-2*p), k=calm?1:Math.min(1,(t-t0)/1100), into=(1-k)**3;
+  hang.style.transform=`translateY(${(s*(innerWidth>760?.5:.12)-into*.45)*m}px) rotate(${calm?0:Math.sin(t/1700)*.32*(1-s)}deg)`; if(!calm) requestAnimationFrame(drop); }
+new IntersectionObserver(([e])=>{const was=seen; seen=e.isIntersecting; if(seen&&!was) requestAnimationFrame(drop)}).observe(hero); requestAnimationFrame(drop); if(calm) addEventListener('scroll',()=>drop(0),{passive:true});
+
+/* smoke from the flue */
+const cv=$('#smoke'), g=cv.getContext('2d'); let on=false; const N=26;
+function puff(t){ const w=cv.width=cv.clientWidth, h=cv.height=cv.clientHeight; for(let i=0;i<N;i++){ const a=((t/9000)+i/N)%1, x=w*(.482+.42*a*a+.035*Math.sin(a*9+i*2.1)*a), y=h*(.955-.76*a), r=w*(.016+.13*a), o=.17*Math.min(1,a*12)*(1-a)**1.4;
+  const f=g.createRadialGradient(x,y,0,x,y,r); f.addColorStop(0,`rgba(205,224,212,${o})`); f.addColorStop(1,'rgba(205,224,212,0)'); g.fillStyle=f; g.fillRect(x-r,y-r,2*r,2*r);} if(on&&!calm) requestAnimationFrame(puff); }
+new IntersectionObserver(([e])=>{const was=on; on=e.isIntersecting; if(on&&!was) requestAnimationFrame(puff)}).observe(cv);
+</script>
+</body>
+</html>

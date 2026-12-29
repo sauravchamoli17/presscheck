@@ -1,7 +1,7 @@
 {
   "name": "presscheck",
-  "version": "1.0.0",
-  "description": "Art direction for pages, posters, app screens and social graphics: a real idea, pictures made in code, and a forced look at the rendered result.",
+  "version": "1.1.0",
+  "description": "Art direction for websites, app flows, posters and social graphics: a real idea, pictures made in code, and a forced look at the rendered result.",
   "author": {"name": "Saurav Chamoli", "url": "https://github.com/sauravchamoli17"},
   "homepage": "https://github.com/sauravchamoli17/presscheck",
   "repository": "https://github.com/sauravchamoli17/presscheck",

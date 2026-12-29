@@ -1,6 +1,6 @@
 ---
 name: presscheck
-description: Art direction for visual work made in code, with a forced look at the rendered picture. Use for a landing page, poster, flyer, cover, social graphic, app screen, app store screenshots or hero image that has to look outstanding, and when a design looks flat, generic or AI-made. Also makes the pictures (photo treatments, studio-style 3D objects) with no image service.
+description: Art direction for visual work made in code, with a forced look at the rendered picture. Use for a website, landing page, app or app flow, redesign, poster, flyer, cover, social graphic, app store screenshots or hero image that has to look outstanding, and when a design looks flat, generic or AI-made. Also makes the pictures (photo treatments, studio-style 3D objects) with no image service.
 ---
 
 # Presscheck
@@ -35,7 +35,7 @@ The best picture **tells one of the brief's facts by itself**: the number is som
 - **Depth.** Picture and type share the space: the subject passes in front of a letter, breaks a frame, casts a shadow on the page. Order: ground, title, subject, small print.
 - **Colour.** Two quiet colours, one loud one. The loud one belongs to the subject, with one echo at most → `references/colour.md`.
 - **Type.** One display voice, one quiet one → `references/type.md`.
-- **Kind of work.** Poster, cover, social: `references/sheets.md`. Landing page: `references/pages.md`. App screen, components, store screenshots: `references/screens.md`. Anything that moves: `references/motion.md`.
+- **Kind of work.** Poster, cover, social: `references/sheets.md`. Website: `references/pages.md`. App screen, components, store screenshots: `references/screens.md`. Anything that moves or reacts: `references/motion.md`. **More than one screen, a whole site, or a redesign: `references/system.md` first.**
 
 ## 4. Make the picture first, then set type to it
 
@@ -48,17 +48,19 @@ Then the title, which must read at a glance: a title made of material, light or 
 ## 5. Press check
 
 ```
-PC proof design.html --size 1080x1350        add --full for a page, run again at 390x844
+PC proof design.html --size 1080x1350        add --full for a page; run again at 390x844, and pages at 1280x720
+PC walk  site.html --size 1440x900           a whole site or set of screens, side by side
+PC film  site.html --size 1440x900           motion as a strip of stills
 ```
 
-Fix what it lists. The pictures land in `./presscheck/`, with four close-ups (`-q1` to `-q4`). **Open the design, the proof sheet and every close-up**, for each size you deliver, and write one line per question about what you see in the picture:
+Fix what it lists. The pictures land in `./presscheck/` (`--out` puts them elsewhere), with four close-ups (`-q1` to `-q4`). **Open the design, the proof sheet and every close-up**, for each size you deliver, and write one line per question about what you see in the picture:
 
 1. **Two seconds.** What did you see first? Is it the First thing from step 1?
 2. **Thumbnail and blur.** One clear shape, or several of equal weight?
 3. **Size.** Could the biggest thing be a third bigger, or cropped harder? Try it once and compare.
 4. **Touch.** Where do type and picture meet? If nowhere, it is a layout of boxes.
 5. **Light.** Where does the light come from, and do all parts agree? Is there a true dark and a true light?
-6. **Colour.** Where is the loud colour? Name every other place it appears and remove all but one.
+6. **Colour.** Where is the loud colour? Name every other place it appears and remove all but one. (Whole sites and apps: `system.md` says where it may return.)
 7. **Close-ups.** Follow the outline of every object and every letter. A gap, black wedge, broken patch, jagged edge, part poking through, or letters that merge is a render fault: repair it in the picture before anything else. Then cut letters, text over busy picture, uneven margins.
 8. **Aloud.** Read the title aloud from the picture. Does a covered or touching letter turn into another one?
 9. **Facts.** Could you act on this from two metres, or with one thumb? Say when, where and what to do without searching.
